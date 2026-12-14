@@ -1,0 +1,6 @@
+test190.txt 190 rows; candidates, filter survivors, hits: 464629951376 15467 2
+201_206.txt 1221 rows; candidates, filter survivors, hits: 2431569145808 1223 0
+207_212.txt 1257 rows; candidates, filter survivors, hits: 11093115930200 1647 0
+213_220.txt 1732 rows; candidates, filter survivors, hits: 15706842340696 1839 0
+221_225.txt 1115 rows; candidates, filter survivors, hits: 35519797715574 3136 0
+All ranges after k=200: 64751325132278 7845 0

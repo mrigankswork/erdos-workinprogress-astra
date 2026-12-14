@@ -1,0 +1,10 @@
+q,n,best_structured_family,structured_max,random_max,best_max,ratio
+5,12,quadratic_band_2,9,9,9,2.598076211
+7,24,quadratic_band_6,15,14,14,2.857738033
+11,60,quadratic_band_6,36,30,30,3.872983346
+13,84,quadratic_band_1,36,37,36,3.927922024
+17,144,quadratic_band_13,60,53,53,4.416666667
+19,180,quadratic_band_9,80,64,64,4.770278352
+23,264,quadratic_band_1,115,85,85,5.231388367
+29,420,quadratic_band_17,144,118,118,5.757810430
+31,480,quadratic_band_5,174,128,128,5.842373947

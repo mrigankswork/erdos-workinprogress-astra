@@ -1,0 +1,16 @@
+H3 dyadic depth 6
+6 13 {}
+7 16 {'generated': 1}
+8 19 {'generated': 13, 'cycles_pass': 11, 'circle_pass': 11, 'H2': 7, 'H3': 4}
+9 22 {'generated': 1263, 'cycles_pass': 939, 'circle_pass': 807, 'H2': 775, 'H3': 22, 'R9a': 1, 'R9b': 9}
+10 26 {'generated': 869, 'cycles_pass': 604, 'circle_pass': 428, 'H2': 392, 'R10a': 2, 'H3': 34}
+Ten points: histogram of four times squared distance {4: 25, 8: 6, 12: 10, 16: 2, 20: 2}
+lower 10 {9: 25, 18: 6, 24: 3, 27: 5, 33: 6}
+lower 11 {9: 29, 18: 6, 24: 3, 27: 10, 33: 6, 36: 1}
+lower 12 {9: 33, 18: 6, 24: 3, 27: 15, 33: 6, 36: 3}
+counts {'generated': 88486, 'cycles_pass': 59495, 'circle_pass': 27281, 'H2': 26451, 'other': 302, 'H3': 528} 26
+all excluded; branch-node histogram {1: 22, 8: 2, 31: 1, 87: 1}
+11 vertices; 7 degree sequences; 6,6,6,6,6,5,5,5,5,5,5, cumulative nodes 54092 leaves 770 survivors 81 ; relabeled arrays 26
+12 vertices; 20 degree sequences; 6,6,6,6,6,6,6,6,5,5,5,5, cumulative nodes 6631989 leaves 115434 survivors 4353 ; relabeled arrays 559
+Twelve-point branch nodes: 2461
+All 559 excluded; histogram {1: 533, 5: 1, 8: 9, 10: 1, 11: 1, 13: 1, 22: 3, 24: 1, 25: 1, 28: 1, 34: 1, 36: 1, 48: 1, 61: 2, 73: 1, 1361: 1}

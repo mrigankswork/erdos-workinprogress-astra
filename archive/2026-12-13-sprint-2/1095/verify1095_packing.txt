@@ -1,0 +1,7 @@
+beta upper (scale 10^18): 664349018234344331
+gain lower (scale 10^36): 77413059056761134660800000000000000
+packing cost upper (scale 10^36): -7799262227704550707974741784291129
+rate upper (scale 10^36): 586935959177583196339200000000000000
+exact fourth moment cases: 1032
+exact shifted CRT puncturings: 30030
+PASS. Rational inequalities verified; the general argument is in 1095_packing.md.

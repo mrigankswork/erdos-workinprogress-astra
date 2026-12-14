@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{165862}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s \#1103 and \#1109}}
+\fancyhead[R]{\small Research draft \quad 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\delta}
+\newcommand{\oc}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks
+\begin{document}
+{\LARGE\bfseries A weighted construction for squarefree sums\par}
+\vspace{4pt}
+{\large A proposed extra factor of $\log\log X$ for both finite and infinite sets\par}
+\vspace{8pt}
+A set of positive integers is \emph{good} if the sum of any two members, including a member with itself, is squarefree. Use natural logarithms, and write $A(X)=|A\cap[1,X]|$.
+
+\begin{theorem}\label{main}
+Put $c=10^{-30}$. There is an infinite good set $A$ with
+\[
+ A(X)\sim c(\log X)^2(\log\log X)^2,
+ \qquad\text{or equivalently}\qquad
+ \log a_j\sim \frac{2\sqrt{j/c}}{\log j}
+\]
+for its increasing enumeration. More generally, let $E$ be any finite good set, and let $x_j>0$ be a fixed nondecreasing sequence tending to infinity with
+\[
+ \#\{j:x_j\le X\}\le c(\log X)^2(\log\log X)^2
+ \quad\text{for every sufficiently large }X.
+ \tag{1}
+\]
+Then for some $J$ there are strictly increasing integers $b_j$, $j\ge J$, such that
+\[
+ x_j<b_j\le x_j+x_j^{7/20},\qquad E\cup\{b_j:j\ge J\}\text{ is good},
+ \qquad b_J>\max(E\cup\{0\}).
+\]
+\end{theorem}
+
+\textbf{Scope.} Konyagin \cite[Theorem 3]{K} gives finite good sets in $[1,X]$ of size $\gg(\log X)^2\log\log X$. Van Doorn and Tao \cite[\S1.3]{VT} suggest that order for a single infinite set. The theorem above would improve on both orders. It also implies the corresponding finite lower bound by taking initial segments. It does \emph{not} determine the optimal growth, decide whether polynomial growth is possible for $a_j$, or settle the upper-bound questions in \href{https://www.erdosproblems.com/1103}{Erd\H{o}s \#1103} and \href{https://www.erdosproblems.com/1109}{\#1109}. This is a research draft, not a refereed claim.
+
+\textbf{Method.} At stage $n$, candidates have size about $2^n$. As in Konyagin's construction, random orientations protect sums against small prime squares. A direct inclusion-exclusion argument for all larger primes runs out of distribution level: at the desired size the expected number of conflicts can be of order $n$, not $n/\log n$. We instead prepare a candidate pool in advance for each future choice. We sieve only the much older choices at initialization. Each recent draw deletes newly incompatible candidates at the primes we track, compensating survivors by the reciprocal of their conditional survival probability. The mass of every fixed cell is then a martingale.
+
+The point is to keep these martingales under simultaneous control. A high moment of a cell mass is a sum over tuples. After merging duplicate residue events at a prime, the only cross-prime information needed in a single update is an upper bound for two-prime cells. The initial distribution estimate bounds the accumulated cost of duplicate residues, even for repeated tuple entries. This closes the induction without a growing list of higher-order cell bounds.
+\section*{1. A simultaneous distribution estimate}
+
+At stage $n$ put $N=2^n$, $L=\log N$, $z=z_n=\dd n\log n$, $\dd=10^{-4}$, and let $\PP$ consist of the odd primes $p\le z$. Set $t=|\PP|$; call its primes active. We use only large $n$; then the bound $\pi(y)\le 2y/\log y$ for large $y$ gives $t\le 2\dd n$.
+
+Fix $e\in\{1,3\}$. For each odd prime $p$, independently choose one member of every pair $\{a,-a\}$ of nonzero residues modulo $p^2$ by a fair coin, all coins independent. Call the resulting set $R_p$. For an interval $I=(x_j,x_j+x_j^{7/20}]$ with $N/2<x_j\le N$, write $H=|I\cap\mathbb Z|$ and
+\[
+ S(I)=\{m\in I\cap\mathbb Z:m\equiv e\pmod 4,\ m\bmod p^2\in R_p\ \ (p\in\PP)\},\qquad
+ Y=\frac{H}{4}\,2^{-t}\prod_{p\in\PP}(1-p^{-2}).
+\]
+Uniformly over these intervals, $H\asymp N^{.35}$ and $Y\gg N^{.349}$, since $2\dd<.001$ and $\prod_p(1-p^{-2})>0$.
+
+For odd primes $p$ define the probability weights
+\[
+ w_p(a)=
+ \begin{cases}
+ 2\ind_{a\in R_p}/(p^2-1),&p\le z,\\
+ 1/p^2,&p>z.
+ \end{cases}
+\]
+For odd squarefree $d$, write $w_d(a)=\prod_{p\mid d}w_p(a\bmod p^2)$; the empty product is one.
+
+\begin{lemma}\label{dist}
+With probability one, for every sufficiently large stage $n$, every target interval at that stage, every odd squarefree $d\le N^{1/40}$, and every residue $a\bmod d^2$,
+\[
+ \#\{m\in S(I):m\equiv a\bmod d^2\}=Yw_d(a)+O(N^{.24}).
+ \tag{2}
+\]
+The implied constant is absolute.
+\end{lemma}
+\begin{proof}
+Fix $I,d,a$ and put $Q=\prod_{p\in\PP,\,p\nmid d}p$, $s=\omega(Q)$. If any active $p\mid d$ disallows $a$, both sides' main quantities are zero. Otherwise the conditions at those primes are automatic. To bound the error without conditioning on the final choices, ignore their coins and count on the deterministic set
+\[
+ U=\{m\in I\cap\mathbb Z:m\equiv e\bmod4,\ m\equiv a\bmod d^2,\
+ p^2\nmid m\ (p\mid Q)\}.
+\]
+By inclusion-exclusion and the Chinese remainder theorem,
+\[
+ |U|=\frac{H}{4d^2}\prod_{p\mid Q}(1-p^{-2})+O(2^s).
+\]
+Let $Z$ count the elements of $U$ accepted by every $p\mid Q$. The expectation $2^{-s}|U|$ has main term $Y w_d(a)$ whenever $a$ is allowed at all active $p\mid d$, with error $O(1)$. When the residue is disallowed, no estimate for $Z$ is needed.
+
+For $m,m'\in U$ and $p\mid Q$ the joint acceptance probability at $p$ is
+\[
+ \tfrac14\big(1+\ind_{m'\equiv m\ (p^2)}-\ind_{m'\equiv -m\ (p^2)}\big).
+\]
+Expand over the primes and subtract $(\E Z)^2$. For each nonempty subset $D$ of the primes of $Q$ and choice of signs $\eta_p\in\{-1,1\}$ on $D$, the corresponding term, apart from $4^{-s}\prod_{p\in D}\eta_p$, counts $(m,m')\in U^2$ with $m'\equiv\eta_pm\bmod p^2$ for $p\in D$. For fixed $m$ and $q=\prod_{p\in D}p$, the number of such $m'$ is
+\[
+ \frac{H}{4d^2q^2}\prod_{p\mid Q/q}(1-p^{-2})+O(2^{s-|D|}).
+\]
+Indeed the prescribed residues at $p\mid q$ are nonzero, and all remaining restrictions follow by inclusion-exclusion with pairwise coprime moduli. The main term is independent of the signs, hence cancels. This computation includes $m=m'$; no diagonal correction is needed. Thus
+\[
+ \V Z\ll 4^{-s}|U|\sum_{\varnothing\ne D\subseteq\{p:p\mid Q\}}2^{|D|}2^{s-|D|}
+ \le |U|\ll H\ll N^{.35}
+\]
+up to an absolute constant. Chebyshev now gives exceptional probability $O(N^{-.13})$ for each triple $I,d,a$. By (1) there are at most $O(L^2(\log L)^2)$ intervals and $\sum_{d\le N^{1/40}}d^2\ll N^{.075}$ pairs $(d,a)$. The union bound is summable over dyadic $N$. The first Borel--Cantelli lemma proves (2) simultaneously; independence between stages is not needed.
+\end{proof}
+
+All members of $E$ are odd by the condition on doubles and have the same residue $e\bmod4$. Use $e=1$ if $E$ is empty. For each odd $p$ the residues of $E$ avoid zero and contain no opposite pair. Choose $P_0$ so large that $|E|\le c p^2/\dd^2$ for all $p>P_0$. Require the finitely many coins at $p\le P_0$ to allow all elements of $E$. This has positive probability. Fix once and for all an outcome satisfying this requirement and Lemma~\ref{dist}. All randomness below is from the draws, not from the orientations.
+
+\section*{2. The schedule and the initial sieve}
+
+Call a target with $2^{n-1}<x_j\le 2^n$ a stage-$n$ target. Discard stages below a sufficiently large $n_0$. Write $k_t$ for the number of remaining targets at stage $t$ and $K(n)=\sum_{t\le n}k_t$. By (1), $K(n)\le c n^2\log^2 n$ for $n\ge n_0$. Process targets in index order. Put
+\[
+ W_n=n^8,\qquad U_n=n^{10},\qquad
+ g(n)=\lfloor n/(\log n)^2\rfloor,\qquad D_t=\sum_{p>z_t}p^{-2}.
+\]
+Prime sums below are over odd primes. We use
+\begin{align}
+ D_t&\le 4/(\dd t\log^2 t),&
+ \sum_{t\le n}k_tD_t&\le64cn/\dd,\tag{3}\\
+ \sum_{g(n)\le t\le n}k_tD_t^2
+  &\ll (c/\dd^2)\frac{\log\log n}{(\log n)^2},&
+ \sum_{t:z_t<p}k_t&\le c p^2/\dd^2.\tag{4}
+\end{align}
+Only $t\ge n_0$ with draws need be included. The first bound follows by partial summation from $\pi(y)\le2y/\log y$ and $\log z_t\ge\log t$ eventually. In each range $T/2<t\le T$, $D_t\le32/(\dd T\log^2 T)$, so the sum with one $D_t$ is at most $32cT/\dd$. The sum with $D_t^2$ is $O(c/(\dd^2\log^2 T))$ there; only $O(\log\log n)$ such ranges with $\log T\asymp\log n$ occur in (4). The last inequality follows by evaluating $K$ at the last contributing stage.
+
+Initialize a separate pool for each stage-$n$ target just before stage $\max(n_0,g(n))$. At each stage only finitely many pools are live since $g(n)\to\infty$. For any already constructed history let $F$ consist of $E$ and the draws before initialization. Prior draws at stage $t$ lie in their respective $S(I)$, so they obey every orientation $p\le z_t$. Start with the stage-$n$ set $S(I)$ and delete the residues
+\[
+ \mathcal B_p=\{0\}\cup\{-a\bmod p^2:a\in F\}\qquad(3\le p\le W_n).
+\]
+Write $B_0$ for the initial pool, and $\mu_0$ for the uniform probability on it. Write $C(d,a)=\{v\in\mathbb Z:v\equiv a\bmod d^2\}$.
+
+\begin{lemma}\label{init}
+Uniformly over all such histories, $|B_0|\ge N^{.348}$ and
+\[
+ \mu_0(C(d,a))\le 4^{\omega(d)}/d^2
+ \qquad(d\le N^{.02}\text{ odd squarefree}).\tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Put $\beta_p=\sum_{b\in\mathcal B_p}w_p(b)$, $T=\sum_{p\le W_n}\beta_p$ and $V=\prod_{p\le W_n}(1-\beta_p)$. The contribution of any draw at $t$ is zero at $p\le z_t$ because its opposite is disallowed. Otherwise its contribution is at most $3/p^2$. For $p\le P_0$ one has $\beta_p=0$ for large $n$, taking $n_0$ large enough that all draws obey those orientations. For $p>P_0$, (4) bounds the old draws, $|E|\le c p^2/\dd^2$, and zero contributes only for $p>z_n$. Hence $\beta_p\le 6c/\dd^2+z_n^{-2}<1/10$ for all large $n$. Moreover
+\[
+ T\le 3(|E|+1)\sum_p p^{-2}+3\sum_{t<g(n)}k_tD_t
+ =O_E(1)+O(cn/(\dd\log^2 n)),\qquad
+ V\ge e^{-2T}=N^{-o(1)}.
+\]
+
+Let $r$ be the largest odd integer at most $L/(4000\log n)$, so $W_n^r\le N^{.002}$. To count $B_0$ inside $C(d,a)$ first discard impossible classes at primes dividing $d$; otherwise sieve the primes $p\le W_n$ not dividing $d$. Apply the lower and upper Bonferroni truncations at $r$ and $r-1$. Every additional modulus is $b^2$ with $b\le W_n^r$, $(b,d)=1$, and $bd\le N^{.022}$. There are at most $b^2$ assignments of forbidden residues for $b$. Thus (2) and the Chinese remainder theorem give total absolute error $O(N^{.24}\sum_{b\le N^{.002}}b^2)=O(N^{.246})$ in either truncation. No independence of the forbidden classes from the orientations is needed. The main term is $Yw_d(a)$ times the respective truncation of $\prod_{p\le W_n,\ p\nmid d}(1-\beta_p)$. The omitted terms have absolute sum at most
+\[
+ \sum_{\nu\ge r}T^\nu/\nu!\le 2(eT/r)^r=o(V)
+\]
+since $T=o(r)$. Using $d=1$ gives $|B_0|=(1+o(1))YV\ge N^{.348}$. For $d>1$, division by this lower estimate gives
+\[
+ \mu_0(C(d,a))\le (1+o(1))\frac{(3/0.9)^{\omega(d)}}{d^2}
+                    +O(N^{-.102}).
+\]
+Since $d^2\le N^{.04}$ this proves (5), uniformly.
+\end{proof}
+
+\section*{3. Draws, updates, and stopping conditions}
+
+Fix $M=10^5$, $B=4M$. Hereafter a pool's weights $\mu$ need not sum to one. For every live stage-$n$ pool check after initialization and after every update:
+\begin{align}
+ &1/2\le\mu(\mathbb Z)\le2;\tag{6}\\
+ &\mu(C(d,a))\le M/d^2
+   &&\text{for } d=p\text{ or }pq,\ p\ne q,\ p,q\le U_n;\tag{7}\\
+ &\mu(C(p,a))\le p^{-3/2}
+   &&\text{for } U_n<p\le N^{.01}.\tag{8}
+\end{align}
+The primes are odd and all residues are tested. Lemma~\ref{init} implies these tests at initialization for large $n$. Globally stop and freeze all weights at the first failed test, retaining the weights just after the offending update. The probability of any such stop will be less than one.
+
+When a pool comes due at stage $n$, restrict its weights to candidates distinct from all previous members $a$ (including $E$), with $v+a$ not divisible by any $p^2$, $p>W_n$, for every previous $a$ and also $a=0$. Normalize the restriction to a probability distribution $\rho$ and draw $m$ from it. Retire that pool. We show just below that the mass lost in this restriction is $o(1)$ as long as all tests have passed. Thus the remaining mass is at least $1/4$, and for this draw
+\[
+ \rho(C(d,a))\le B/d^2\quad\text{for all cells in (7)}.\tag{9}
+\]
+
+For each other live pool, use $n$ for its target stage and $t$ for the stage of the current draw, so $g(n)\le t\le n$. For a candidate $v$ in that pool put
+\[
+ A_v=\{m:\exists\,z_t<p\le W_n,\ p^2\mid m+v\},
+ \qquad H(v)=\rho(A_v).
+\]
+Here $\rho$ is the \emph{actual} conditional law of the draw at stage $t$, given all preceding draws. Update
+\[
+ \mu'(v)=\mu(v)\frac{\ind_{m\notin A_v}}{1-H(v)}.\tag{10}
+\]
+For large $n$ one has $W_n=n^8\le g(n)^{10}\le U_t$; therefore (9) for the drawing pool gives $H(v)\le BD_t<1/2$. The conditional expectation of (10) equals $\mu(v)$. In particular every fixed sum of weights is a martingale, also when frozen after a stop.
+
+\textbf{Well-defined draws.} Argue inductively over the draws. Assuming all earlier draws obeyed (9), every current weight in a stage-$n$ pool satisfies, by (3) and (10),
+\[
+ \mu(v)\le N^{-.348}\exp\bigg(2B\sum_{t\le n} k_tD_t\bigg)
+ \le N^{-.348}\exp(128Bcn/\dd)\le N^{-.347}.\tag{11}
+\]
+This is also true at initialization. For one previous $a$, or $a=0$, (7)--(8) give weight lost to $W_n<p\le N^{.01}$ at most
+\[
+ M\sum_{p>W_n} p^{-2}+\sum_{p>U_n}p^{-3/2}
+ \ll M n^{-8}+n^{-5}.
+\]
+The number of integers $v\in I$ with $p^2\mid v+a$ for some $N^{.01}<p\le N^{1/3}$ is
+$O(HN^{-.01}+N^{1/3})=O(N^{.34})$, with $H=|I\cap\mathbb Z|$.
+For $p>N^{1/3}$ write $v+a=bp^2$. All earlier members are at most $2N$ and $N/2<v+a\le4N$, so $b\le4N^{1/3}$. For each $b$ the possible $p$ lie in an interval of length $O(H/\sqrt{bN})<1$. This adds $O(N^{1/3})$ candidates. By (11) the combined mass for $p>N^{.01}$ is $O(N^{-.007})$. There are $O_E(n^2\log^2 n)$ earlier members. The entire loss, including repeats by (11), is $o(1)$, proving (9) and completing the induction.
+
+\textbf{Why the sums are good.} For a chosen $v$, the initial sieve deals with $E$, all draws before initialization, and zero up to $W_n$. Each intervening draw at $t$ is compatible up to $z_t$ by shared orientation, and from there through $W_n$ by (10). The final restriction deals with larger primes for all previous members and zero. For odd primes the zero test is exactly what doubles require. The common odd residue $e\bmod4$ deals with the prime two. Thus the only remaining question is whether the tests can keep passing.
+
+\section*{4. Concentration of total mass}
+
+Fix a single stage-$n$ pool. Condition on any history just before its initialization with no previous stop. Every bound below is uniform in this history. All updates are frozen after a global stop; use the prescribed schedule of draws through the time the pool is due, inserting zero increments after a stop. At any nonfrozen step (10) increases its total mass by at most $4BD_t$ since $H(v)\le BD_t$ and the previous total is at most 2. A decrease is at most the mass deleted, at most $MD_t$ by (7) for this pool applied to the residues opposite $m$. Hence Azuma--Hoeffding at any prescribed check gives
+\[
+ \Prob\big\{|\mu(\mathbb Z)-1|\ge 1/2\big\}
+ \le 2\exp\left(-\frac{1}{128B^2\sum_{g(n)\le t\le n} k_tD_t^2}\right)
+ =O_A(n^{-A}),\tag{12}
+\]
+for every fixed $A>0$ by (4), with zero probability if there have been no updates. This controls failure of (6).
+
+\section*{5. A high moment from just two-prime bounds}
+
+For the same pool and conditioning let $h=\lceil20\log n\rceil$. For a tuple $\mathbf v=(v_1,\dots,v_h)$ of candidates, repetitions allowed, write
+\[
+ b_p(\mathbf v)=h-|\{v_i\bmod p^2:1\le i\le h\}|.
+\]
+For one nonfrozen step at $t$, (10) gives the following multiplier for the conditional expected product of the $h$ weights:
+\[
+ \frac{1-\rho(\bigcup_i A_{v_i})}{\prod_i(1-H(v_i))}
+ \le \exp\left(2B^2 h^2D_t^2+
+        B\sum_{z_t<p\le W_n} b_p(\mathbf v)/p^2\right).\tag{13}
+\]
+To see this, use $1-x\le e^{-x}$ and $-\log(1-x)\le x+x^2$ for $0\le x\le1/2$. The logarithm is bounded above by
+$\sum_i H(v_i)-\rho(\bigcup_i A_{v_i})+h B^2 D_t^2$
+when the numerator is nonzero. Bound $\sum_i H(v_i)$ by the sum over all individual prime events. Merge equal events for a given prime, at cost at most $B b_p/p^2$ by (9). Different residues at the same prime are disjoint. By the two-term inclusion-exclusion inequality, the sum of the remaining probabilities exceeds their union probability by at most the sum of intersections at distinct primes. Each such intersection has probability at most $B/(p^2 q^2)$ by (9) and $W_n\le U_t$, so their sum is at most $Bh^2D_t^2/2$. This proves (13), also for a zero product or zero numerator. A frozen step has multiplier one, bounded by the same expression.
+
+Define the deterministic nonnegative numbers
+\[
+ \Lambda_p=\frac B{p^2}\sum_{\substack{g(n)\le t\le n\\z_t<p}}k_t
+ \quad(p\le W_n),\qquad \Lambda_p=0\quad(p>W_n).
+\]
+Their support is above $z_{g(n)}$. By (3)--(4),
+\[
+ 0\le\Lambda_p\le\lambda:=Bc/\dd^2<10^{-15},
+ \qquad \sum_p\Lambda_p\le64Bcn/\dd<10^{-16}n.\tag{14}
+\]
+Iterating (13) by conditional expectation and using (4), at every scheduled check
+\[
+ \E\prod_{i=1}^h\mu(v_i)
+ \le \left(\prod_{i=1}^h\mu_0(v_i)\right)
+ \exp\left(O(\log\log n)+\sum_p\Lambda_p b_p(\mathbf v)\right).\tag{15}
+\]
+The first exponent is $O(B^2h^2\sum k_tD_t^2)=O(\log\log n)$ with the sum over this pool's lifetime. These estimates require no independence among the deletions.
+
+\section*{6. Summing all duplicate residues, including diagonals}
+
+Take a tested cell $C=C(d,a)$ from (7) or (8). Then $\omega(d)\le2$ and $d\le N^{.01}$ for large $n$. The primes dividing $d$ contribute at most $2\lambda h$ to the exponent in (15). In particular the possibility of the whole cell being erased in one draw costs only this factor in the upper bound.
+
+For the other primes expose a tuple one entry at a time in the sum on the right side of (15). With $v_1,\ldots,v_{i-1}$ fixed, let $R'_p$ be their set of residues modulo $p^2$. The increment in $b_p$ on adding $v$ is exactly $\ind_{v\bmod p^2\in R'_p}$. Uniformly over every prefix we claim
+\[
+ \sum_{v\in C}\mu_0(v)
+ \exp\left(\sum_{p\nmid d}\Lambda_p\ind_{v\bmod p^2\in R'_p}\right)
+ \le \frac{4^{\omega(d)}}{d^2}\big(1+o(1)\big).\tag{16}
+\]
+
+Indeed let $Z(v)$ count the primes $p\nmid d$ in the support of $\Lambda$ at which $v$ matches $R'_p$. For $0\le j\le r$, with $r$ from Lemma~\ref{init}, the Chinese remainder theorem and (5) give
+\[
+ \sum_{v\in C}\mu_0(v)\binom{Z(v)}j
+ \le \frac{4^{\omega(d)}}{d^2}\frac{T_*^j}{j!},
+ \qquad
+ T_*=4h\sum_{p>z_{g(n)}}p^{-2}=O((\log n)/n).
+\]
+For each set of $j$ primes there are at most $h^j$ assignments, and $d W_n^r\le N^{.012}$ is within (5). When $Z<r$, expand $e^{\lambda Z}=(1+(e^\lambda-1))^Z$ and use these estimates; the contribution after removing the prefactor is at most $\exp((e^\lambda-1)T_*)=1+o(1)$. When $Z\ge r$, the exponential in (16) is bounded by $e^{10^{-16}n}$ even if $v$ equals a previous entry. This part after removing the prefactor is at most
+\[
+ e^{10^{-16}n} T_*^r/r!\le e^{10^{-16}n}(e T_*/r)^r=o(1).
+\]
+In fact $r\ge 10^{-4} n/\log n$ and $e T_*/r\le n^{-1}$ eventually. This proves (16).
+
+Sum (15) over $\mathbf v\in C^h$, integrating out $v_h,v_{h-1},\dots,v_1$ in this order by (16). We obtain
+\[
+ \E\big[\mu(C)^h\big]\le
+ \left(\frac{4^{\omega(d)}}{d^2}\right)^h
+ \exp\big(O(\log\log n)+2\lambda h+o(h)\big)
+ \le (32/d^2)^h.\tag{17}
+\]
+All $o(1)$ estimates in (16) are uniform in the tagged cell, the earlier tuple entries and the history at initialization. Thus (17) is simultaneous in the sense needed for a union bound on the stopped process.
+
+\section*{7. Closing the argument}
+
+For a fixed pool at a fixed scheduled check, (17) and Markov's inequality bound failure of (7) by
+\[
+ O\!\left(U_n^6(32/M)^h\right)=O(n^{-100}),
+\]
+since the total number of these one- and two-prime cells is $O(U_n^6)$ and $20\log(M/32)>160$. Failure of (8) has probability at most
+\[
+ \sum_{p>U_n}p^2 (32/\sqrt p)^h=O(n^{-100});
+\]
+one may bound $32/\sqrt p\le p^{-1/3}$ there and sum over all integers for large $n$. Combine with (12). Conditional on reaching the initialization of any given pool, these estimates hold uniformly for each of its scheduled checks, with weights frozen on any earlier global failure. Thus each check can be responsible for the first failure with unconditional probability $O(n^{-100})$. There are at most $k_n(1+K(n))=O(n^6)$ checks of stage-$n$ pools, including checks at earlier stages. Summing over $n\ge n_0$ gives probability less than one by choosing $n_0$ large. The countably many draws can be made with independent uniform random variables and their prescribed conditional laws. With positive probability there is no stop, so every target is served.
+
+Sort the chosen tail. For each $j\ge J$, where $J$ is the first retained index, at most $j-J$ chosen integers can be at most $x_j$, and at least $j-J+1$ are at most $x_j+x_j^{7/20}$. The reordered terms therefore retain their target intervals. The first exceeds every member of $E$ by choice of $n_0$.
+
+Finally take $x_j=\exp(u_j)$ where $u_j>1$ solves $c u_j^2(\log u_j)^2=j$. The target count through $X$ is $\lfloor c(\log X)^2(\log\log X)^2\rfloor$ for large $X$. Squeezing the selected count between the target counts through $X/2$ and $X$, up to $O(1)$, gives the asserted asymptotic. Since $\log u_j\sim(\log j)/2$, inversion gives the formula for $\log a_j$. \hfill$\square$
+
+\textbf{Literature note.} The comparison above is with the explicit lower bound in \cite{K} and the infinite construction proposed in \cite{VT}, not a claim of priority over all drafts. The \href{https://itsdavis.com/solved-conjectures/results/erdos-1109-squarefree-sumsets/}{December 12 note of Cinna Davis} addresses an upper bound. We have not verified the contents of the restricted revision by Yi Yu mentioned there. Neither result enters this argument.
+
+\begin{thebibliography}{9}
+\bibitem{K} S. V. Konyagin, \href{https://doi.org/10.1070/IM2004v068n03ABEH000486}{Problems on the set of squarefree numbers}, Izv. Math. 68 (2004), 493--520, especially Theorem 3 and \S\S6--7.
+\bibitem{VT} W. van Doorn and T. Tao, \href{https://arxiv.org/abs/2512.01087v2}{Growth rates of sequences governed by the squarefree properties of their translates}, arXiv:2512.01087v2, \S1.3.
+\end{thebibliography}
+\end{document}

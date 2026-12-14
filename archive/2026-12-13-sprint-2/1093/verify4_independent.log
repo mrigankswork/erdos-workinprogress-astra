@@ -1,0 +1,7 @@
+period 210 mean W 121/1260 nonzero residues 48 peak bound 7
+CRT shifts 120 70 168 105 ; finite differences 6/7 17/18 7/10 13/12 ; C 29/2
+maximal primitive at 80
+tail loss <= 21894699793/2595719779390 ; target margin >= 40624980009/25957197793900
+H=6379 scale=1000000000000000 upward baseline=12366409928057
+PASS: boxes 6348 ordering-discarded 185 concavity-certified 2993 max-depth 55
+local prefix slope >= 1/100 or certified global gain >= e/1000 from absolute bound

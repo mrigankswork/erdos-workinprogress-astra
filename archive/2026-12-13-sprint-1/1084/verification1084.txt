@@ -1,0 +1,7 @@
+H3 dyadic depth 6
+6 13 {}
+7 16 {'generated': 1}
+8 19 {'generated': 13, 'cycles_pass': 11, 'circle_pass': 11, 'H2': 7, 'H3': 4}
+9 22 {'generated': 1263, 'cycles_pass': 939, 'circle_pass': 807, 'H2': 775, 'H3': 22, 'R9a': 1, 'R9b': 9}
+10 26 {'generated': 869, 'cycles_pass': 604, 'circle_pass': 428, 'H2': 392, 'R10a': 2, 'H3': 34}
+Ten points: histogram of four times squared distance {4: 25, 8: 6, 12: 10, 16: 2, 20: 2}

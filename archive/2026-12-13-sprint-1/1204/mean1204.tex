@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{165862}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s \#1204 \quad$\vert$\quad Exact finite means}}
+\fancyhead[R]{\small Computational note \quad 13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\LARGE\bfseries The first failure of the greedy minimum mean\par}
+\vspace{5pt}
+A strictly increasing tuple of nonnegative integers is \emph{admissible} when it omits a residue class modulo every prime. Write $S_k=kB(k)$ for the minimum possible sum at length $k$, and $G_k$ for the sum of the greedy tuple, built from zero by adjoining the least larger integer preserving admissibility.
+
+\textbf{Finite result.} Exhaustive computation gives $S_k=G_k$ through $k=92$ and
+\[
+\boxed{S_{93}=22\,474<22\,480=G_{93}.}
+\]
+In fact $S_k<G_k$ for every $93\le k\le150$. Every minimum in the table is unique except $k=109$, which has two distinct minimizing tuples of sum $31\,862$, with endpoints 628 and 642. This extends the \href{https://www.erdosproblemaday.com/report/1204}{July 2026 working report}'s table through 22. It does not decide the asymptotic questions of \href{https://www.erdosproblems.com/1204}{problem 1204}.
+
+\textbf{Direct witness.} Replace $\{282,530\}$ in the length-93 greedy tuple by $\{366,440\}$. This saves six, giving the following minimizing tuple:
+{\small
+\[
+\begin{aligned}
+&0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,\\
+&72,78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,\\
+&158,162,168,176,182,186,188,198,200,210,212,216,230,240,242,246,252,\\
+&260,266,270,272,278,288,306,308,312,320,336,338,342,348,350,362,366,\\
+&372,380,386,392,396,410,420,422,426,428,438,440,450,452,462,468,470,\\
+&476,488,492,498,506,510,512,516.
+\end{aligned}
+\]}
+In increasing prime order from 2 through 89, one omitted residue per prime is
+\[
+(1,1,4,3,5,1,7,9,11,25,15,23,13,21,14,31,1,9,14,5,3,13,1,14).
+\]
+No prime larger than 93 needs to be checked. The swap itself refutes greedy optimality without requiring the exhaustive search. The search proves the first failure and exact optimum.
+
+\textbf{Search proof.} Every minimizer starts at zero: translating by the negative of its first term preserves admissibility. Modulo two this forces every term even. Let $U$ be the sum of any admissible length-$k$ incumbent. Set $S_0=0$. By induction, every tuple of sum at most $U$ ends at or before $U-S_{k-1}$, since its first $k-1$ terms are admissible. This gives a finite search interval.
+
+At a node with surviving set $V$, the first $k$ survivors are the unique least-sum $k$-subset. Prune if there are too few survivors or this sum exceeds the current incumbent. If the first $k$ are admissible, record them and close the node. Otherwise choose a prime $p\le k$ at which they occupy every class. Every admissible subset containing zero must avoid some nonzero residue $r$ modulo $p$. Branch once for each $1\le r<p$, deleting that entire class from $V$. Each branch shrinks $V$ and the branches cover all feasible competitors. Deduplicate equal winning tuples and retain ties. Induction proves the minimum and the number of minimizers. The program \texttt{exact.cpp} halves coordinates internally, which permutes classes at every odd prime.
+
+\newpage
+{\Large\bfseries Exact minimum sums and greedy sums\par}
+\vspace{4pt}
+Divide entries $S_k$ by $k$ to obtain $B(k)$. The accompanying \texttt{results.tsv} contains a full witness and the search size for each row.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{rrr@{\hspace{11pt}}rrr@{\hspace{11pt}}rrr@{\hspace{11pt}}rrr@{\hspace{11pt}}rrr}
+\toprule
+$k$&$S_k$&$G_k$&$k$&$S_k$&$G_k$&$k$&$S_k$&$G_k$&$k$&$S_k$&$G_k$&$k$&$S_k$&$G_k$\\
+\midrule
+1&0&0&31&2022&2022&61&8784&8784&91&21434&21434&121&39926&40158\\
+2&2&2&32&2168&2168&62&9104&9104&92&21950&21950&122&40650&40898\\
+3&8&8&33&2320&2320&63&9440&9440&93&22474&22480&123&41380&41644\\
+4&16&16&34&2476&2476&64&9778&9778&94&23004&23016&124&42124&42400\\
+5&28&28&35&2634&2634&65&10120&10120&95&23540&23564&125&42878&43158\\[3pt]
+6&46&46&36&2796&2796&66&10468&10468&96&24088&24116&126&43634&43920\\
+7&66&66&37&2964&2964&67&10818&10818&97&24640&24674&127&44394&44696\\
+8&92&92&38&3140&3140&68&11180&11180&98&25198&25246&128&45168&45478\\
+9&122&122&39&3322&3322&69&11552&11552&99&25770&25824&129&45948&46276\\
+10&154&154&40&3508&3508&70&11932&11932&100&26352&26406&130&46744&47076\\[3pt]
+11&190&190&41&3696&3696&71&12318&12318&101&26942&26996&131&47542&47888\\
+12&232&232&42&3894&3894&72&12710&12710&102&27538&27592&132&48348&48706\\
+13&280&280&43&4094&4094&73&13106&13106&103&28138&28192&133&49152&49534\\
+14&330&330&44&4304&4304&74&13516&13516&104&28744&28798&134&49958&50376\\
+15&386&386&45&4516&4516&75&13936&13936&105&29352&29406&135&50770&51224\\[3pt]
+16&448&448&46&4732&4732&76&14358&14358&106&29970&30024&136&51592&52082\\
+17&516&516&47&4962&4962&77&14784&14784&107&30590&30644&137&52428&52942\\
+18&588&588&48&5202&5202&78&15212&15212&108&31220&31274&138&53270&53812\\
+19&666&666&49&5444&5444&79&15650&15650&109&31862&31916&139&54122&54688\\
+20&752&752&50&5690&5690&80&16100&16100&110&32502&32564&140&54976&55570\\[3pt]
+21&842&842&51&5942&5942&81&16552&16552&111&33148&33214&141&55840&56458\\
+22&938&938&52&6202&6202&82&17014&17014&112&33796&33870&142&56710&57348\\
+23&1036&1036&53&6468&6468&83&17482&17482&113&34450&34530&143&57586&58248\\
+24&1138&1138&54&6738&6738&84&17952&17952&114&35108&35202&144&58470&59160\\
+25&1248&1248&55&7010&7010&85&18428&18428&115&35768&35882&145&59364&60086\\[3pt]
+26&1364&1364&56&7288&7288&86&18916&18916&116&36438&36568&146&60270&61016\\
+27&1484&1484&57&7570&7570&87&19408&19408&117&37116&37270&147&61190&61952\\
+28&1612&1612&58&7858&7858&88&19906&19906&118&37800&37978&148&62114&62890\\
+29&1744&1744&59&8164&8164&89&20412&20412&119&38500&38700&149&63044&63850\\
+30&1882&1882&60&8472&8472&90&20922&20922&120&39206&39426&150&63976&64816\\[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Independent check.} The second implementation, \texttt{audit.cpp}, uses the original coordinates, not halved bitsets. It checks each witness and greedy sum directly. Taking the supplied $S_k$ as the incumbent justified by its witness, it branches in ascending prime order on the \emph{entire} remaining domain. A prime already missing a class can be skipped permanently. For the first $k$ terms $v_1,\ldots,v_k$ and next term $v_{k+1}$, deleting class $r$ costs at least
+$\sum_{i\le k,\ v_i\equiv r\pmod p}(v_{k+1}-v_i)$.
+This prunes only impossible ties or improvements. When the least sum equals $S_k$, only that prefix can tie. The audit rejects any smaller sum or discrepancy in the number of distinct minimizers and first witness. It certified all 150 rows. Both minimizers at $k=109$ appear in \texttt{audit.txt}.
+
+\textbf{Reproduce in a fresh folder} (C++17):
+\begin{verbatim}
+g++ -O3 -std=c++17 exact.cpp -o exact
+./exact 150 > replay.tsv
+cmp replay.tsv results.tsv
+g++ -O3 -std=c++17 audit.cpp -o audit
+./audit < replay.tsv > replay-audit.txt
+cmp replay-audit.txt audit.txt
+\end{verbatim}
+\small The search visits 83,365,730 nodes over all lengths. This is a reproducible computer-assisted proof, not a proof-assistant formalization.
+\end{document}
+

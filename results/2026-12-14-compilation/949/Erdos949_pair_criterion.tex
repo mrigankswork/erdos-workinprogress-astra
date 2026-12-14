@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\kappa}
+\newcommand{\M}{\operatorname{mid}}
+\newcommand{\CF}{\operatorname{cf}}
+\newcommand{\In}{\mathsf{In}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{lemma}{Lemma}
+\begin{document}
+{\small RESEARCH NOTE \hfill ERD\H OS \#949 \quad / \quad 14 DECEMBER 2026}
+\hrule
+\vspace{4mm}
+{\LARGE\bfseries A pairwise criterion for the singular case\par}
+{\large A common-pivot refinement of the midpoint argument\par}
+\textbf{Scope.} This note proves a sufficient condition. It does not prove that the condition always holds, and does not settle \href{https://www.erdosproblems.com/949}{Erd\H os problem 949}. The main change to the argument of \href{https://github.com/Dominik-O22/erdos949-regular/blob/main/docs/zfc.md}{Dominik-O22, \emph{ZFC proofs}, \S\S3--6} is to average against one pivot at a time. That keeps every difference a scaled difference of two original points, rather than a sum involving as many as $2^{27}$ of them. The gluing method, the mixed-scale argument and the final configuration are adapted from that work. This refinement has not been formalized or independently refereed.
+
+Let $V$ be a $\Q$-vector space of singular cardinality $\K$, put $\mu=\CF\K$, and let $S\subset V$ be sum-free: $(S+S)\cap S=\varnothing$, allowing equal summands. Call $A$ \emph{good} if both $A$ and $A+A$ miss $S$. For $z\in V$ define
+\[
+ E_z=\{b\in S:b+z\in S,\ b+z/2\notin S\},\qquad
+ \dd=\{p/2^n:1\le p\le32,\ 0\le n\le24,\ p,n\in\mathbb Z\}.
+\]
+\begin{theorem}
+Suppose for every cardinal $c<\K$ there are $\Theta\subset V$, $|\Theta|>c$, and $\rho<\K$ such that
+\[
+ |E_{d(y-x)}|\le\rho \qquad(x,y\in\Theta,\ d\in\dd).
+ \tag{1}
+\]
+Then $V$ contains a good set of cardinality $\K$.
+\end{theorem}
+\begin{corollary}
+It suffices that for every coloring of unordered pairs of $\K$ by ordinals below $\mu$, and every $c<\K$, there is a set of size $>c$ whose pair colors are bounded below $\mu$. Call this property $\mathrm{BP}_2(\K)$.
+\end{corollary}
+Indeed, assume no good set of size $\K$ exists, a standing assumption for the proof. Each $E_z$ has size $<\K$ since $E_z+z/2$ is good: the sum of two members is $b+(b'+z)\in S+S$. Color $\{x,y\}$ by the first index of an increasing cofinal sequence of cardinals below $\K$ dominating all the sizes in (1) for both orientations. There are only finitely many sizes, so this works even if $\mu=\omega$. The corollary follows from the theorem.
+
+\section*{1. Extracting a fixed shift}
+Write $V=\bigcup_{j<\mu} W_j$ as an increasing union of subspaces of sizes below $\K$ cofinal in $\K$; this follows by taking spans of increasing initial segments of a well-order of $V$. All families below consist of sets $A$ of regular size $\lambda$, $\mu<\lambda<\K$, each equipped with an auxiliary subspace $W$ of size $<\K$. Other data may be attached. Call a family \emph{rich} if for every $j<\mu$ and $c<\K$ it has a member with $W\supset W_j$ and $\lambda>c$. Finite unions can be rich only if one constituent is rich. We allow restrictions to $\lambda$-sized subsets, keeping all the auxiliary data.
+\newpage
+\begin{lemma}[Fixed shift]
+Suppose $\FF$ is rich, and for some fixed injective affine map $L:V\to V$, every $L(A)$ is good and contained in $T$. Then some $x\in T$ gives a rich family of restrictions satisfying $L(A)+x\subset S$.
+\end{lemma}
+\begin{proof}
+If not, for each $x\in T$ choose $k(x)<\mu$ so that whenever $W\supset W_{k(x)}$ and $\lambda>|W_{k(x)}|$, fewer than $\lambda$ points $a\in A$ satisfy $L(a)+x\in S$. Such a level exists by non-richness and cofinality of the sizes $|W_j|$.
+
+For each $j$, take a member with $W\supset W_j$ and $\lambda>|W_j|$. Delete the points mapping into $W_j$ and all points whose images conflict with any $x\in T\cap W_j$ of level $k(x)\le j$. Regularity leaves $\lambda$ images. Thin to $\lambda$ images $B_j$ all in a single $W_{m_j}$ and of level at most $m_j$: partition by the maximum of the membership index and $k$, using $\mu<\lambda$ and regularity. Necessarily $m_j>j$. Recursively take a sequence of $\mu$ indices with each later index above all earlier $m_j$; this uses regularity of $\mu$. The corresponding $B_j$ have no conflicts within or across sets, and their sizes are cofinal in $\K$. Their union contradicts our standing assumption.
+\end{proof}
+
+For a nonnegative dyadic rational $r\le1$ and fixed $l\in V$, put
+\[
+ B(r,l)=\{a:a,2a\notin S,\ a+l\in S,\ r(a-l)\in S\}.
+\]
+\textbf{Consequence.} No rich family has all $L(A)$ good and contained in $B(r,l)$. Otherwise the lemma supplies $x\in B(r,l)$ and a rich family with $a+x\in S$ for all images $a$. Here and below we use the following elementary observation. If $b,b+z\in S$ and $z$ is fixed, all but $<\K$ possible $b$ satisfy $b+rz\in S$: iterate midpoint formation to the finite depth of $r$. Each failure places $b$ in a fixed translate of one of finitely many $E_{z/2^i}$. Apply this with $b=a+l$ and $z=x-l$. For a large enough member some $a$ has $a+l+r(x-l)\in S$, impossible as $a+l,r(x-l)\in S$.
+
+\section*{2. Pair control through a fixed pivot}
+For each $j,c$ choose regular $\lambda$ strictly between $\max(\mu,c)$ and $\K$ (take the successor), then use (1) and restrict to $|\Theta|=\lambda$. Let $W$ be the span of $W_j$, $\Theta$ and all the defect sets in (1) for this $\Theta$. It has size at most $\max(\aleph_0,|W_j|,\lambda,\rho)<\K$. Take $e\notin W$ and start with $A=e+\Theta$.
+
+A block of depth $n$ has form $A=t e+u+2^{-n}\Theta'$, where $0\ne t\in\Q$, $u\in W$, $\Theta'\subseteq\Theta$ of size $\lambda$, and $0\le n\le24$. For $1\le p\le32$ integral and $v\in W$, call the condition $p(a+v)\in S$ positive on $A$ if it holds for every $a\in A$. For any two points of $A$ satisfying this condition, so does their midpoint. Otherwise $p(a+v)$ belongs to an $E_{d(y-x)}\subset W$ from (1), as $d=p/2^n$; but $pt e\notin W$.
+
+\newpage
+\textbf{Decision step.} Given a test $(p,v)$ on a block of depth $<24$, either:
+\begin{itemize}
+\item restrict to a $\lambda$-set on which $p(m+v)\notin S$ at \emph{every} midpoint $m$ of two points of the restriction, including repetitions; or
+\item pass to a depth-at-most-one-greater block where the test is positive.
+\end{itemize}
+Both options retain every previously positive test, even those not on the decision list. Indeed, if $\lambda$ points pass the test, just restrict to them. Otherwise discard the passing points. Join distinct $a,b$ if their midpoint passes. If all degrees are $<\lambda$, a recursion of length $\lambda$ gives an independent set of that size, by regularity. Otherwise fix a vertex $a_0$ of degree $\lambda$ and use
+\[
+ A'=\{(a+a_0)/2:a\text{ is adjacent to }a_0\}.
+\]
+This is a block of depth $n+1$, since taking a common pivot merely halves pair differences. The preceding midpoint observation proves retention.
+
+For a finite list of $h$ tests, \emph{simultaneous} decision takes at most $h$ increases of depth. If a remaining test admits a positive restriction or pivot, perform it and remove that test. If none does, discard all passing vertices for the remaining tests and take a common independent subset for the finite union of their graphs. This avoids any need to preserve a previously negative decision under later pivots.
+
+\textbf{Starting in $S$.} There is a rich family at depth zero with $A\subset S$. Fix $s\in S$ (if $S$ is empty there is nothing to prove), requiring $s\in W$ as we may by richness. On each initial block either $\lambda$ points have $2a\in S$, or discard the $<\lambda$ such points. In the first case restrict to those points. All inner sums of $A$ are in $S$ by the midpoint observation for $p=2$, so all inner sums of $A+s/2$ are off $S$. In the second case make a graph on the remaining vertices by joining $a,b$ if $a+b\in S$. A pivot $a_0$ of degree $\lambda$ gives a depth-zero block of sums $a+a_0\in S$ (its center has $t=2$); otherwise restrict to an independent $\lambda$-set, whose inner sums are off $S$. In either case with inner sums off $S$, restrict to $\lambda$ points in $S$ if possible, and otherwise discard the points in $S$ to get a good block. If this last outcome is rich, the fixed-shift lemma with $L$ the identity and $T=V$ gives a fixed translate in $S$ on a rich subfamily. The shift belongs to $W$ upon increasing the required $j$; translating preserves depth zero. This proves the assertion.
+
+\textbf{Finding two positive tests.} Decide $4,3,6,5,10$ at shift zero on those blocks. Depth is now at most five. On each block $A$ there is $q\in\{2,3,5\}$ with $qA$ good. Indeed, if 4 is negative at midpoints, take $q=2$ since $2a\notin S$. Otherwise $4a\in S$, excluding $3a\in S$ by $a+3a=4a$. If 6 is negative at midpoints take $q=3$. Otherwise $6a\in S$ too, so $10a\notin S$ by $4a+6a=10a$, and $5a\notin S$ by $a+4a=5a$. Take $q=5$. A fixed $q$ works on a rich family. Apply the lemma with $L(a)=qa$ and $T=qS$ to obtain a fixed $x\in S$ and, on a rich family, $A,q(A+x)\subset S$.
+
+\newpage
+\section*{3. The incompatible shifts}
+Require $x\in W$ henceforth. Decide the test $(16,0)$, retaining both positive tests. If it is negative at midpoints, all inner sums of $8A$ are off $S$. If positive, all inner sums of $8A+x/2$ are off $S$, using the midpoint observation and $x\in S$. Fix the resulting shift $h\in\{0,x/2\}$ on a rich subfamily. Either $\lambda$ points can be restricted to $8a+h\in S$ on a rich family, or after thinning $8A+h$ is good on a rich family. In the latter case apply the lemma to $L(a)=8a+h$, $T=V$. Thus for a fixed $v\in V$, requiring $v\in W$, we have positive tests
+\[
+ (1,0),\qquad(q,x),\qquad(8,v)
+\]
+on a rich family of depth at most six. Decide the eighteen tests
+\[
+ p\in\{8,16,32\},\quad w\in
+ \{v/2,(v+x)/2,v/4,(v+x)/4,(v+2x)/4,(v+3x)/4\}.
+\]
+The depth is at most 24. Retain one fixed pattern of decisions on a rich family. Write $w\in X_p$ if, for some $c<\K$ independent of the block, at most $c$ points $a$ of each block fail $p(a+w)\in S$. Every positive decision gives membership and every negative decision excludes it by richness. Each $X_p$ is midpoint-closed: given $w,w'\in X_p$, the exceptional points at the midpoint come only from the two old exceptional sets or the preimage of the fixed $E_{p(w'-w)}$ under $a\mapsto p(a+w)$. The sum of these three cardinal bounds is $<\K$.
+
+\textbf{Two rules.} First, at any scale $p$, differences of two shifts in $X_p$ cannot equal $\pm h$ with $ph=2^i x$ for an integer $i\ge0$. Otherwise the fixed-direction observation in Section 1 yields two elements of $S$ differing by $x\in S$. Second, let $P=8$ or $16$, $w\in X_P$ and $(p',z)$ be $(1,0)$ or $(q,x)$. Whenever $y=(w+z)/2$ is among the six displayed shifts, we have
+\[
+ y\in X_P\cup X_{2P}.
+\]
+If not, both decisions are negative at all midpoints, so $P(A+y)$ is good. After removing the boundedly many exceptions to the two input tests and keeping blocks larger than that bound, it is contained in $B(p'/P,P(w-z)/2)$. The consequence of the fixed-shift lemma forbids this.
+
+\textbf{Contradiction.} Of $v/2,(v+x)/2$ each belongs to $X_8$ or $X_{16}$ by the second rule, and they cannot share a scale by the first. In the following algebra assume $v/2\in X_8$ and $(v+x)/2\in X_{16}$. The other case is obtained by reflecting shift coordinates $w\mapsto x-w$, so $v$ becomes $x-v$ and the two permitted endpoints exchange roles. This relabeling preserves both rules, differences up to sign, and midpoint formation.
+
+Now $z=(v+2x)/4\in X_8\cup X_{16}$. If $z\in X_8$, midpoint formation from $v,v/2,z$ at scale 8 gives both $5v/8$ and $5v/8+x/4$ in $X_8$: use the midpoint of $v/2,3v/4$ and that of $v,z$. Their difference violates the first rule. Thus $z\in X_{16}$. Applying the second rule at $(v+x)/2$ puts $(v+x)/4,(v+3x)/4$ in $X_{16}\cup X_{32}$. They cannot both belong to $X_{32}$, so one belongs to $X_{16}$ at distance $\pm x/4$ from $z$, again impossible. This proves the theorem. \hfill$\square$
+
+\newpage
+\section*{4. Why the criterion is not the full conjecture}
+The pair-color principle itself can fail at a singular continuum. Here is a relative consistency argument. Start in a model of GCH and put $\K=\aleph_{\omega_1}$. Thus $\CF(\K)=\omega_1$ and $\K^{\aleph_0}=\K$: every countable range in $\K$ is bounded, and $\K$ is a strong limit in the ground model.
+
+First force with countable partial functions from $\K\times\omega_1$ to $2$, ordered by extension. This forcing is countably closed and hence adds no countable sequences of ordinals. It has the $\aleph_2$-chain condition: by CH, a family of $\aleph_2$ countable domains has a $\Delta$-subfamily of size $\aleph_2$ by the generalized $\Delta$-system lemma, and only $\aleph_1$ assignments to its countable root are possible. Two conditions agreeing on the root are compatible. These facts preserve cardinals and cofinalities. The generic columns give $\K$ distinct binary functions on $\omega_1$ by density. Their restrictions to any fixed countable ordinal belong to the ground model, so there are at most $\aleph_1$ possibilities at each such length.
+
+Now add $\K$ Cohen reals using finite conditions. This is ccc, hence preserves cardinals and cofinalities. As $\K^{\aleph_0}=\K$ immediately before this step, nice names give at most $\K$ reals, whence the final continuum is $\K$. The old functions on $\omega_1$ still have only $\aleph_1$ possible initial segments at any fixed countable length. Color a pair by the first ordinal at which its functions disagree. If colors on a set are bounded, restriction to one countable length is injective there, so the set has size at most $\aleph_1$. This refutes $\mathrm{BP}_2(\K)$ in the extension.
+
+This argument concerns arbitrary colorings, not the particular ranks of midpoint defects of a sum-free set. A proof that those particular ranks always satisfy (1), or another way around (1), would still be needed for the unrestricted conclusion by this route. No strict separation between the pair criterion and the older high-arity criterion is asserted.
+
+\section*{Sources and provenance}
+\begin{itemize}
+\item \href{https://www.erdosproblems.com/949}{Erd\H os Problems, no.~949}. The problem asks for a set of size continuum in the complement of an arbitrary sum-free subset of the reals, with all pair sums in the complement as well.
+\item \href{https://github.com/Dominik-O22/erdos949-regular/blob/main/docs/zfc.md}{Dominik-O22, \emph{Erd\H os 949: ZFC proofs of the regular case and of the singular-case criterion}}, 2 December 2026. See in particular Lemmas 3.4--3.6, 4.2--4.6, Theorem 5.1, Proposition 6.2 and Theorem 2. The argument here replaces the decision procedure, consolidates the shift extractions, and records an explicit finite pair criterion.
+\item For related negative partition constructions using trees, see \href{https://arxiv.org/abs/1608.01512}{D. Fern\'andez and A. Rinot, arXiv:1608.01512}. The consistency example above uses a direct first-disagreement coloring, not a theorem about sum-free sets.
+\end{itemize}
+\end{document}
+

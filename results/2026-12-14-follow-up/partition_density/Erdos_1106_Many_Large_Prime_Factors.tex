@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,lmodern,fancyhdr,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks,linkcolor=blue!65!black,urlcolor=blue!55!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small Erd\H{o}s \#1106 \quad Partition numbers}
+\fancyhead[R]{\small Research draft \quad 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Many partition numbers with\\large prime factors}
+\author{Erd\H{o}s \#1106: proof draft}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Write \(p(n)\) for the partition function, \(P^+(m)\) for the largest prime divisor of \(m>1\), and \(v(m)\) for its prime-exponent vector. In this note we use many square classes of \(24n-1\) simultaneously. All logarithms are natural. Put \(L=\log X\).
+
+\begin{theorem}\label{t}
+For all sufficiently large \(X\) each row of the following table holds. In the first row \(0<\delta<1/4\) is fixed; constants there may depend on \(\delta\).
+\[
+\begin{array}{c|c|c}
+\text{condition on }P^+(p(n))&
+\text{number of such } n\in(X,2X]&\text{rank scale }R\\ \hline
+>c_\delta X^{1/4}\sqrt L &\gg_\delta X^{3/4-\delta}&X^{1/4}/\sqrt L\\[2pt]
+>c X^{1/4}/L &\gg X^{3/4}L &X^{1/4}/L^2
+\end{array}
+\]
+More generally the same counts hold with the first column replaced by \(v(p(n))\notin V\), for any rational subspace \(V\) of dimension at most a sufficiently small constant times \(R\), even one depending on \(X\). The constant in the first row may again depend on \(\delta\).
+\end{theorem}
+Indeed, taking the coordinate subspace on the primes up to the first-column threshold gives the prime version from the rank version by the prime number theorem. The proof also gives the following intermediate range:
+\begin{corollary}\label{c}
+For each fixed \(0<\gamma<1/4\), there are \(\gg_\gamma X^{1-\gamma}\) integers \(n\in(X,2X]\) for which \(P^+(p(n))>c_\gamma X^\gamma \log X\).
+\end{corollary}
+
+These are lower counts on sparse sets. They do not give these thresholds for a positive proportion of all indices, nor do they imply that the primes obtained are distinct. In particular this is not a solution of the eventual inequality in \href{https://www.erdosproblems.com/1106}{Erd\H{o}s problem 1106}. For a different type of result, Cilleruelo and Luca \cite[Theorem 1]{CL} proved \(P^+(p(n))>\log\log n\) for almost all \(n\).
+
+\paragraph{Classes of indices.}
+For a parameter \(T\to\infty\) with \(T=o(\sqrt X)\), take
+\[
+   25X/T^2\le D\le30X/T^2,\quad D\equiv23\pmod{24},\quad
+   D\ \text{squarefree},\qquad T<t\le 6T/5,\quad (t,6)=1.
+\]
+There are \(\gg X/T^2\) choices of \(D\). In fact, setting \(W=X/T^2\), among \(5W/24+O(1)\) admissible residues the nonsquarefree ones number at most
+\((5W/24)\sum_{\ell\ge5}\ell^{-2}+O(\sqrt W)\), by counting multiples of prime squares in that progression. The coefficient sum is less than 1.
+\newpage
+For each pair put
+\[
+             n(D,t)=\frac{Dt^2+1}{24}\in(X,2X].
+\]
+This is an integer since \(t^2\equiv1\bmod 24\); it recovers both \(D,t\) uniquely by the squarefree decomposition of \(24n-1\).
+
+\section*{1. A common setup}
+We sometimes fix \(a\) and put \(t=au\). Write \(E=Da^2\), \(z=\pi\sqrt E/6\), \(n_u=(Eu^2+1)/24\). The first term of Rademacher's expansion \cite[(2.4)--(2.5)]{CL} gives uniformly, for some absolute \(b>0\),
+\[
+ p(n_u)=\frac{\sqrt{12}}{Ez}\,e^{zu}\frac{zu-1}{u^3}
+                 (1+O(e^{-b\sqrt X})).                                      \tag{1}
+\]
+Here \(E\le48X,\ u\le\sqrt{48X},\ zu\asymp\sqrt X\). Take any \(m\le X^{1/4}\). Call two different multisets of parameters \(u\) of the same cardinality at most \(m\) a collision if they have equal sums and equal products of the values \(p(n_u)\). Cancel their common entries to get disjoint nonempty multisets \(U,W'\). Then
+\[
+ P(Z)=\Big(\prod_{u\in W'}u^3\Big)\prod_{u\in U}(uZ-1)
+      -\Big(\prod_{u\in U}u^3\Big)\prod_{u\in W'}(uZ-1)
+\]
+is a nonzero integer polynomial by evaluation at \(1/u\) for any \(u\in U\). With \(\|\cdot\|_1\) the sum of absolute coefficients, for absolute \(B,b_0>0\) we have
+\[
+    \deg P\le m,\qquad \log\|P\|_1\le BmL,\qquad |P(z)|\le e^{-b_0\sqrt X}. \tag{2}
+\]
+Indeed, the constant and exponential factors of (1) cancel, the accumulated relative error is \(O(me^{-b\sqrt X})\), and both cleared products are bounded by \(\exp(O(mL))\). All constants in (2) are independent of the class.
+
+\paragraph{Counting.}
+If \(v(p(n_u))\in V\) throughout a chosen set of parameters, let \(r=\dim V\). On any family of distinct multisets of cardinality at most \(m\) with no collisions, each multiset is determined by its cardinality, sum, and the exponent vector of the product. The vector lies in \(V\) and is determined by at most \(r\) pivot coordinates, by ordinary row reduction. Each such coordinate is an integer of size \(O(m\sqrt X)\) by (1); the same bound holds for the parameter sum. Hence if \(\mathcal N\) is the family size, for an absolute \(C\) we have
+\[
+                   \log\mathcal N\le C(r+1)L.                                  \tag{3}
+\]
+
+\section*{2. All integer parameters: the second row and the corollary}
+Use \(a=1\) and \(m=\lfloor\eta X^{1/4}/L\rfloor\), with a sufficiently small absolute constant \(\eta>0\). No collision can occur. Otherwise
+\[
+     Q(Z)=6^{2m}P(\sqrt E\, Z/6)P(-\sqrt E\, Z/6)
+\]
+is a nonzero integer polynomial, since the odd powers cancel. It has degree \(\le 2m\) and log coefficient height \(O(mL)\).
+\newpage
+By (2), also \(\log |Q(\pi)|\le -b_0\sqrt X+O(mL)\). But Waldschmidt's transcendence measure \cite[Corollary 3.2]{wal} for a nonzero integer polynomial of degree at most \(d\ge2\) and coefficient height at most \(H\ge16\) gives
+\[
+  \log |Q(\pi)|\ge -C_0 d(\log H+d\log d)(1+\log d)
+                  \ge -C_1m^2 L^2
+\]
+using \(d=2m,\ H=\exp(C_2mL)\) with \(C_2\) sufficiently large. This is impossible for \(\eta\) small.
+
+Take \(T=m\) for the second row or \(T=X^\gamma\) for Corollary~\ref{c}. For each \(D\) there are \(T/15+O(1)\) possible \(u\). If \(M\ge T/40\) of them have \(v(p(n_u))\in V\), take all multisets on those \(M\) parameters with multiplicities in \(\{0,\ldots,\lfloor m/M\rfloor\}\). By (3),
+\[
+    M\log(1+\lfloor m/M\rfloor)\le C(r+1)L .
+\]
+For \(T=m\) this forces \(r\gg X^{1/4}/L^2\); for \(T=X^\gamma\) it forces \(r\gg_\gamma X^\gamma\), since \(\log(m/M)\ge(1/4-\gamma-o(1))L\). For suitably smaller rank there are therefore \(\gg T\) indices outside \(V\) per class, and \(\gg X/T\) overall. For the corollary take the coordinate subspace on primes up to \(c_\gamma X^\gamma L\).
+
+\section*{3. Prime parameters: the first row}
+Now let \(T=X^{1/4+\delta}\), \(m=\lfloor\eta' X^{1/4}/\sqrt L\rfloor\), and take
+\[
+ 1\le a\le X^{\delta/2},\qquad (a,6)=1,\qquad
+             T/a<u\le 6T/(5a),\qquad u\ \text{prime}.
+\]
+The representation \(t=au\) is unique since \(u>a\) is necessarily the largest prime factor of \(t\). For fixed \(D,a\) we use subsets, not multisets, of primes \(u\). We show that from any pool of \(M\ge X^{1/4+\delta/4}\) such primes one can select \(M/4\) or more with no collisions. If none occur this is immediate.
+
+\paragraph{A factor common to all collisions in this pool.}
+Factor one collision polynomial \(P_0=c\prod_i A_i\) into primitive irreducibles with multiplicities and nonzero integer content \(c\). Put \(d_i=\deg A_i\), \(h_i=\log\|A_i\|_1\), \(w_i=d_iL+h_i\). Then \(\sum_i w_i\le C_3 mL\): indeed Mahler measure \(\mathcal M\) is multiplicative and
+\[
+     \mathcal M(G)\le\|G\|_1\le 2^{\deg G}\mathcal M(G).
+\]
+The first inequality follows from Jensen's formula on the unit circle, and the second by multiplying the coefficient norms of the linear factors, with \(\mathcal M(G)\) the absolute leading coefficient times \(\prod_{\rho:G(\rho)=0}\max(1,|\rho|)\), including multiplicities.
+\newpage
+Thus some \(A=A_i\) of degree \(d\), log norm \(h\) and weight \(w=dL+h\) has
+\[
+            |A(z)|\le \exp(-\kappa\sqrt X\,w/(mL)),
+           \qquad \kappa=b_0/(2C_3),
+\]
+by multiplication and (2). Every collision polynomial \(P\) also satisfies this bound in place of \(A\), by (2) and \(w\le C_3mL\).
+
+In the Sylvester matrix of \(A,P\), with rows the coefficient vectors of the usual monomial shifts of the two polynomials, replace the constant column by the evaluations of the rows at \(z\). The determinant is unchanged by this column operation. Each evaluation is bounded by \(\max(1,z)^m\exp(-\kappa\sqrt X\,w/(mL))\). The cofactors are bounded by \(\|A\|_1^m\|P\|_1^d\) by Hadamard's inequality. Expanding gives
+\[
+ |\operatorname{Res}(A,P)|
+ \le 2m\max(1,z)^m
+       \exp\left(mh+BdmL-\frac{\kappa\sqrt X\, w}{mL}\right)
+ \le \exp\big((C_4-\kappa/(\eta')^2)mw\big).
+\]
+Here \(\log^+z=O(L)\), \(w\ge L\) and \(m^2L\le(\eta')^2\sqrt X\). For \(\eta'\) sufficiently small this integer resultant vanishes, so \(A\mid P\) over the integers by irreducibility and Gauss's lemma.
+
+\paragraph{Removing collisions.}
+Discard primes dividing the leading coefficient of \(A\); since \(u>X^{1/4}\), this discards at most \(4h/L=O(m)=o(M)\). For each remaining \(u\), the other primes \(v\) are distinct nonzero residues modulo \(u\) by the interval length. If there is a \(v\ne u\) with \(A(v^{-1})=0\bmod u\), select just one and draw an edge \(u\to v\). Each induced subgraph has at most as many edges as vertices, so the underlying simple graph is three-colorable by removing a vertex of degree at most two at a time, then coloring in reverse. A largest color class has size at least \(M/4\).
+
+If a collision occurred in it, choose \(u\in U\); modulo \(u\) its polynomial reduces to a nonzero scalar times
+\(\prod_{v\in U\setminus\{u\}}(vZ-1)\).
+The reduction of \(A\) has positive degree and divides this product, so has a root, and every root is the inverse of some \(v\in U\setminus\{u\}\). Distinctness of residues forces the chosen edge to stay within the color class, impossible.
+
+\paragraph{Conclusion.}
+If \(M\ge X^{1/4+\delta/4}\) primes were supported in \(V\), take all \(m\)-element subsets of the color class. Equation (3) gives \(C(r+1)L\ge m\log(M/(4m))\gg_\delta mL\), impossible for \(r\le c'_\delta m\) sufficiently small. But there are \(\gg T/(aL)\gg X^{1/4+\delta/2}/L\) primes in the interval by the prime number theorem. Thus all but a vanishing proportion avoid \(V\). Summing over \(D,a\) yields \(\gg_\delta X/T\) distinct indices since \(\sum_{a\le X^{\delta/2},\ (a,6)=1}1/a\gg_\delta L\). \hfill\(\square\)
+
+\begin{thebibliography}{9}
+\bibitem{CL} J. Cilleruelo and F. Luca, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/82357}{On the largest prime factor of the partition function of \(n\)}, Acta Arith. \textbf{156} (2012), 29--38.
+\bibitem{wal} M. Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf\#page=8}{Transcendence measures for exponentials and logarithms}, J. Austral. Math. Soc. (A) \textbf{25} (1978), 445--465.
+\end{thebibliography}
+\end{document}

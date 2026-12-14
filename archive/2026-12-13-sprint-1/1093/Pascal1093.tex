@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage{microtype}
+\DeclareMathOperator{\lcm}{lcm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{\vspace{-12mm}The largest LCM of two entries in one Pascal row\\[2pt]
+\large A bound and an exhaustive search for Erd\H{o}s problem \#1093}
+\date{Research note \(\cdot\) 13 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\vspace{-8mm}
+
+Call \((n,k)\) \emph{good} if \(n\ge 2k\) and every prime divisor of \(\binom nk\) exceeds \(k\).
+Its \emph{deficiency} counts the \(k\)-smooth integers among \(n,n-1,\ldots,n-k+1\);
+smooth means that every prime factor is at most \(k\).
+Erd\H{o}s problem \href{https://www.erdosproblems.com/1093}{\#1093} asks whether infinitely
+many pairs have deficiency one and only finitely many have higher deficiency.
+Neither question is settled here. All logarithms are natural.
+
+\begin{theorem}\label{thm}
+As \(k\to\infty\),
+\[
+  \log\max_{0\le i,j<k}\lcm\left(\binom{k-1}{i},\binom{k-1}{j}\right)
+       =\left(\frac{\log 54+\pi/2}{6}+o(1)\right)k .
+\]
+For asymptotic equality, the two indices, reflected into the left half of the row
+and sorted, must have ratios to \(k\) tending to \(1/3\) and \(1/2\), respectively.
+These ratios suffice as well. Consequently, if a good pair has deficiency at least two,
+\[
+ \boxed{\ \log n\le \left(\frac{\log 54+\pi/2}{12}+o(1)\right)k
+      =(0.4633150311\ldots+o(1))\,k .\ }
+\]
+The LCM constant is sharp; we do not claim sharpness of the bound for good pairs.
+\end{theorem}
+
+\textbf{Finite result.} An exhaustive integer search described in Section~\ref{search}
+finds no good pair of positive deficiency for \(201\le k\le 225\), without a cutoff on \(n\).
+The asymptotic proof uses a separate, short rational-arithmetic certificate.
+
+\section{From valuations to a two-variable minimum}
+Write \(B_i=k\binom{k-1}{i}\) and \(x_i=\min(i,k-1-i)/k\).
+Legendre's formula gives
+\[
+ v_p(B_i)=\sum_{a\ge1}\left(\left\lfloor\frac{k}{p^a}\right\rfloor-
+ \left\lfloor\frac{i}{p^a}\right\rfloor-\left\lfloor\frac{k-1-i}{p^a}\right\rfloor\right)
+ =\sum_{a\ge1}\mathbf 1_{\,i\bmod p^a\ \ge\ k\bmod p^a}.
+\]
+For \(p\le k\), goodness implies \(n\bmod p^a\ge k\bmod p^a\) for every \(a\),
+since each opposite inequality contributes one to \(v_p\binom nk\).
+If \(m_i=n-i\) is smooth, then \(m_i\mid B_i\): each \(p^a\mid m_i\)
+makes the indicator above one. For two such distinct indices,
+\[
+ (n-k)^2<m_i m_j\le |i-j|\,\lcm(B_i,B_j),
+\]
+because \(\gcd(m_i,m_j)\mid i-j\). This proves the consequence of Theorem~\ref{thm}
+once its LCM estimate is known, as \(n\le 2(n-k)\) and scaling both entries by \(k\)
+costs only \(\log k\).
+
+\newpage
+For \(0\le x\le1/2\) and an integer \(h\ge2\), put
+\[
+ d_h(x)=\min_{1\le a<h}\max\left(\frac{x}{a},\frac{1-x}{h-a}\right)-\frac1h,\qquad
+ D(x,y)=\sum_{h=2}^\infty \min(d_h(x),d_h(y)).
+\]
+Each \(d_h\) lies in \([0,1/(h(h-1))]\): the two ratios straddle \(1/h\),
+and the intervals \(1-(h-a)t\le x\le at\) tile \([0,1]\) when \(t=1/(h-1)\).
+The series is therefore uniformly convergent and continuous.
+
+Consider primes with \(1/h<t=p/k<1/(h-1)\), taking \(h\) fixed and \(k\) sufficiently large
+that \(p>\sqrt{k}\). By reflection \(B_i=B_{k-1-i}\).
+For \(x=x_i\), the valuation criterion becomes
+\[
+ x-\lfloor x/t\rfloor t\ge1-(h-1)t
+ \quad\Longleftrightarrow\quad
+ 1-(h-a)t\le x<at \quad\text{for some }1\le a<h.
+\]
+Indeed \(a=\lfloor x/t\rfloor+1\), and the left endpoint on the right exceeds \((a-1)t\).
+Apart from interval endpoints, \(p\) is absent from \(B_i\) precisely on the initial
+interval of length \(d_h(x)\) in this band. It is absent from both \(B_i,B_j\)
+on an interval of length \(\min(d_h(x_i),d_h(x_j))\).
+
+The prime number theorem in the form \(\vartheta(u)=\sum_{p\le u}\log p=u+o(u)\)
+holds with error \(o(k)\) uniformly for \(0\le u\le k\) by separating bounded \(u\).
+For each fixed \(H\), summing the bands up to \(H\) thus costs \(o(k)\) error, uniformly
+in \(i,j\); finitely many omitted endpoints cost \(O_H(\log k)\).
+The primes below \(k/H\) contribute at most \(k/H+o(k)\) at exponent one.
+Higher powers contribute at most \(\sqrt{k}\log k\) by the indicator formula.
+Letting \(H\) tend to infinity after \(k\) proves uniformly that
+\[
+ k^{-1}\log\lcm(B_i,B_j)=1-D(x_i,x_j)+o(1). \tag{1}
+\]
+
+\section{The exact minimizer}
+\begin{lemma}\label{min}
+On \(0\le x\le y\le1/2\), the unique minimizer of \(D\) is
+\((x_*,y_*)=(1/3,1/2)\).
+\end{lemma}
+Let \(D_H\) denote the sum truncated at \(h=H\), and
+\(\eps=\max(|x-x_*|,|y-y_*|)\). The proof has a finite step and an infinite step.
+
+\textbf{Finite step.} For \(H=103\), the supplied \texttt{verify\_minimum.py} verifies
+\[
+ D_H(x,y)-D_H(x_*,y_*)\ \ge\ \eps/4 . \tag{2}
+\]
+Here is why only finitely many comparisons are needed. Between adjacent multiples
+of \(1/h\), each function in the minimum defining \(d_h\) is affine, since its
+only change of slope is at \(a/h\). Thus \(d_h\) is concave there. Use the grid of all
+reduced fractions in \([0,1/2]\) of denominator at most \(103\). On each grid rectangle
+cut by \(x\le y\), \(D_H-\eps/4\) is concave: a minimum of concave functions is concave,
+and a norm is convex. Every vertex is a grid pair, including the diagonal intersections.
+
+\newpage
+There are \(1{,}640\) grid points. For each of the \(1{,}345{,}619\) sorted pairs other
+than the reference pair the checker sums floors of \(10^{10}\min(d_h(x),d_h(y))\)
+until the sum reaches
+\[
+ \left\lceil10^{10}D_H(x_*,y_*)\right\rceil+\left\lceil10^{10}\eps/4\right\rceil.
+\]
+All comparisons pass, and equality at the reference pair is automatic. The checker
+uses exact integers and fractions. No data from the binomial search enter this step.
+
+\textbf{Infinite step.} Define the periodic tent function of period one by
+\[
+ T_z(u)=\min\left(\frac{u}{z},\frac{1-u}{1-z}\right)\qquad (0\le u<1,\ 0<z<1),
+ \qquad T_0(u)=1-u\quad(0\le u<1).
+\]
+Taking the nearest integers on the two sides of \(hz\) in the definition of \(d_h\) gives
+\[
+ d_h(z)=F_h(T_z(hz)),\quad F_h(v)=\frac{v}{h(h-v)}.
+\]
+In fact, for \(u=\{hz\}\) the candidate from \(a=\lfloor hz\rfloor\) is
+\(F_h(u/z)\) if \(a>0\), and the candidate from \(a=\lceil hz\rceil\)
+is \(F_h((1-u)/(1-z))\) when \(u>0\). The smaller argument is at most one.
+If \(a=0\), only the right candidate is needed, and \(z=0\) follows directly.
+If \(u=0,\ z>0\), the minimum is zero.
+
+Set \(\mu_m=\min(T_x(mx),T_y(my))\) and let stars denote reference values.
+For \(z_*\in\{1/3,1/2\}\) we have
+\[
+ |T_z(u)-T_{z_*}(v)|\le 3\bigl(|z-z_*|+|u-v|\bigr).
+\]
+For fixed \(u\), the difference when the peak moves is maximized over \(u\)
+at one of the two peaks by piecewise linearity, giving bound
+\(|z-z_*|/\min(z_*,1-z_*)\); \(z=0\) also satisfies it directly.
+For the phase change use the slopes of \(T_{z_*}\). Therefore
+\(|\mu_m-\mu_m^*|\le 3(m+1)\eps\).
+
+Group the tail into blocks \(m=h+j\), \(0\le j\le5\), \(h=104,110,\ldots\).
+In each block replace \(T_x(mx)\) by \(T_{1/3}((h+2)x+(j-2)/3)\), and
+\(T_y(my)\) by \(T_{1/2}((h+2)y+(j-2)/2)\).
+The error in each minimum is at most \(3(1+|j-2|)\eps\). In the new block, pair
+\(j\) with \(j+3\) for \(0\le j\le2\). The first tent agrees within each pair
+and the second takes complementary values. As
+\(\min(a,b)+\min(a,1-b)\ge a\) for \(a,b\in[0,1]\), the six minima sum to at least
+\[
+ \sum_{j=0}^2 T_{1/3}(u+j/3)=3/2.
+\]
+The equality follows by checking the linear pieces on \(0\le u\le1/3\).
+At the reference pair the block sum is exactly \(3/2\), since the second tent is
+alternately zero and one. Hence \(\sum_{j=0}^{5}(\mu_{h+j}-\mu_{h+j}^*)\ge-45\eps\).
+
+\newpage
+To transfer this inequality to the actual summands, note \(F_m'(v)=1/(m-v)^2\).
+For \(0\le v\le1\), writing \(c_j=\max(|j-3|,|j-2|)\), we have
+\[
+ |F_{h+j}'(v)-(h+2)^{-2}|\le 2c_j/(h-1)^3,\qquad \sum_{j=0}^{5}c_j=12.
+\]
+The mean value theorem and the bound on \(|\mu_m-\mu_m^*|\) give
+\[
+ \sum_{j=0}^5 \big(F_{h+j}(\mu_{h+j})-F_{h+j}(\mu_{h+j}^*)\big)
+ \ge -\left(\frac{45}{(h+2)^2}+\frac{72(h+6)}{(h-1)^3}\right)\eps
+ \ge-\frac{122\eps}{(h-1)^2}.
+\]
+Since \(122\sum_{r\ge0}(103+6r)^{-2}\le122(103^{-2}+1/(6\cdot103))<1/4\),
+the tail cannot cancel the gain in (2) unless \(\eps=0\). This proves Lemma~\ref{min}.
+
+\textbf{Evaluation.} Only \(h\equiv1,5\pmod 6\) contribute at the minimizer.
+Their summands are \(1/(h(h-1))\) and \(1/(h(2h-1))\), respectively. Thus
+\begin{align*}
+ D(x_*,y_*)&=\sum_{r=1}^\infty\left(\frac1{6r}-\frac1{6r+1}\right)
+         +\sum_{r=0}^\infty\left(\frac2{12r+9}-\frac1{6r+5}\right)\\
+ &=\int_0^1 \frac{2(t^{11}-t^{13}+t^8-t^9)}{1-t^{12}}\,dt
+ =1-\frac{\log 54+\pi/2}{6}.
+\end{align*}
+For the integral expand the geometric series; for the last equality decompose its
+integrand as
+\[
+ 2t-\frac{2t-1}{6(t^2-t+1)}-\frac{2t+1}{2(t^2+t+1)}
+ -\frac{3t-1}{3(t^2+1)}-\frac{t^2+1}{3(t^4-t^2+1)}+\frac1{3(t+1)}.
+\]
+The penultimate fraction integrates to \(-\pi/6\) using
+\(\arctan(t/(1-t^2))\). Equation (1), continuity and the unique minimum now
+prove Theorem~\ref{thm}: the grid of reflected index ratios is asymptotically dense,
+so rounded choices of \(k/3,k/2\) attain the limiting constant. \(\square\)
+
+\section{Exhaustive search with unrestricted \(n\)}\label{search}
+The prior \href{https://isitsolved.com/journal/2611.00189/erdos-1093-nine-new-deficiency-1-pairs-for-126-k-200-two}{report of Jan Jarosz (version 4)}
+lists all positive deficiencies through \(k=200\). Its bound
+\((n-k)^2<k\,\lcm(1,\ldots,k)\) for deficiency at least two gives
+\(\log n\le(1/2+o(1))k\), for comparison. We use its low-digit pruning and
+a meet-in-the-middle implementation. This part is independent of the LCM proof.
+
+Fix \(k,i\) and for each prime \(p\le k\) let \(a_p\) be the number of consecutive
+base-\(p\) digits, starting at the units, for which the digit of \(i\) is at least
+the digit of \(k\), stopping at the first failure. There is a failure because \(i<k\).
+If a good pair has smooth term \(m=n-i\), then
+\[
+ m\ \bigm|\ \prod_{p\le k}p^{a_p}.
+\]
+Indeed, \(p^a\mid m\) would give \(n\equiv i\bmod p^a\), and goodness is equivalent
+to domination of every digit of \(k\) by \(n\), by the valuation test in Section~1.
+
+\newpage
+The program \texttt{search.cpp} splits the primes into two disjoint sets and enumerates
+the two factor lists \(A,B\) of all permitted exponent choices. Every candidate
+\(m=ab\) occurs once in \(A\times B\). The code works with residues instead of storing
+large products. For twelve primes it first tests some low digits. With \(q\) the selected
+power of the prime, acceptance depends only on \((ab+i)\bmod q\). The first test indexes
+buckets of the second list by \(b\bmod q\). For large Cartesian products, further tests
+use bitsets: a bit at position \(v\) in row \(r\) is one exactly when
+\((r B_v+i)\bmod q\) passes. Intersecting the rows for \(r=a\bmod q\) therefore
+preserves every possible solution. The program then checks the remaining filters directly.
+
+For each surviving pair it reconstructs exponents from the mixed-radix list positions
+and tests \(m+i\ge2k\) using a product saturated at \(2k\). It checks every required digit
+for each prime \(p\le k\) by reducing \(m\) modulo the first power \(Q=p^a>k\);
+higher digits of \(k\) vanish. In these runs \(q\le700\), \(Q\le k^2\), and even the
+products before reduction are at most \(\max(700^2,k^3)\). The large list sizes are
+checked in unsigned 64-bit arithmetic. Floating-point estimates affect only the order of
+the tests and the split of the lists. They never discard candidates.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range & Indexed divisors & After low-digit filters & Accepted \\
+\midrule
+201--206 & 2,431,569,145,808 & 1,223 & 0 \\
+207--212 & 11,093,115,930,200 & 1,647 & 0 \\
+213--220 & 15,706,842,340,696 & 1,839 & 0 \\
+221--225 & 35,519,797,715,574 & 3,136 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are counts with the smooth-term index \(i\) included. An actual positive deficiency
+would give at least one accepted index. A separate regression run for \(k=190\) reproduced
+both reported solutions at \(i=94,95\). The log checker also verifies those solutions
+by exact binomial arithmetic and trial division, and recomputes the count of all
+indexed divisors for each row of each log.
+
+\textbf{Reproduction.} The finite prefix certificate needs Python 3 only.
+Use a 64-bit C++17 compiler with assertions enabled for the exhaustive search.
+The logs are reproducible outputs, not a substitute for running the sieve.
+\begin{verbatim}
+python3 verify_minimum.py
+g++ -std=c++17 -O3 search.cpp -o search
+./search 190 190 > test190.txt
+./search 201 206 > 201_206.txt
+./search 207 212 > 207_212.txt
+./search 213 220 > 213_220.txt
+./search 221 225 > 221_225.txt
+python3 audit.py
+\end{verbatim}
+The exhaustive computation does not establish anything about \(k>225\) on its own.
+The analytic upper bound applies to all large \(k\) but does not imply finiteness.
+\end{document}

@@ -1,0 +1,4 @@
+Exact weighted inclusion-exclusion checks (per truncation): 24000
+Exact prime cutoff brackets, including shifted thresholds: 72000
+Largest numerical discrepancy of two Dickman evaluations on 13 points: 5.270235688831226e-10
+PASS. Finite identities and numerical consistency only, not an analytic proof.

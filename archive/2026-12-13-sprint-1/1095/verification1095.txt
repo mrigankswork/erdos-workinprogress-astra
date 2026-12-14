@@ -1,0 +1,10 @@
+Exact projection vector/cutoff pairs: 608
+Exact digit-vs-binomial tests: 268312
+Exact smoothing modulus/step pairs: 184
+Series interval with analytic tail (display rounded; Decimal arithmetic):
+0.664348791853910799143679481116916076585794 0.664348833499754543937949013017632385098204 gamma expression: 0.6643488103689577
+Main prime sum over k: 1000 0.63049618
+Main prime sum over k: 10000 0.65603541
+Main prime sum over k: 100000 0.66239428
+Main prime sum over k: 1000000 0.66311056
+PASS. Finite tests do not replace the proof.

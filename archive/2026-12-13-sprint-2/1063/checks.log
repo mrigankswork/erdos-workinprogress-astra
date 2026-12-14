@@ -1,0 +1,11 @@
+Frozen source and five standalone minima agree with the table.
+149 witnesses verified by exact binomial arithmetic; brute-force minima through 18.
+1000 additional direct versus truncated-product failure sets agree.
+All 45 previously reported minima and exceptions (k=76..120) agree.
+Negative range verified through k=25
+Negative range verified through k=50
+Negative range verified through k=75
+Negative range verified through k=100
+Negative range verified through k=125
+Negative range verified through k=150
+All 149 strict lower-range replays returned no witness.

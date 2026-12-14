@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small Erd\H{o}s \#1106 \quad Partition numbers}
+\fancyhead[R]{\small Research draft \quad 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\usepackage{amsmath,amssymb,amsthm,microtype,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!65!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A power lower bound for the number of\\primes in the partition sequence}
+\author{Erd\H{o}s \#1106: proof draft}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Write \(p(n)\) for the partition number and \(F(N)\) for the number of distinct primes
+in \(p(1)\cdots p(N)\).
+\begin{theorem}
+There is an absolute \(c>0\) such that for every sufficiently large \(N\),
+\[
+   F(N)\ \ge\ c\,\frac{N^{1/4}}{\sqrt{\log N}}.
+\]
+\end{theorem}
+Schinzel and Wirsing proved \(F(N)\ge (1-o(1))\log N/\log 2\); see \cite[(1.1)]{CL} and the Erd\H{o}s problem catalogue \cite{bloom}. Our argument also gives the same power bound as Theorem~1 for the number of distinct prime factors in \emph{any} block \(X<n\le X+X^{3/4+\varepsilon}\), for fixed \(\varepsilon>0\) and all sufficiently large \(X\). It does not prove the requested eventual inequality \(F(N)>N\).
+
+Section 2 proves the theorem using integer resultants and reduction modulo primes. Section 3 treats short blocks. Section 4 gives a separate argument for \(F(N)\gg N^{1/4}/\log N\) using a transcendence measure for \(\pi\). Both arguments use the following common setup.
+
+\section*{1. A quadratic progression}
+For every positive integer \(t\) coprime to 6, define
+\[
+     n(t)=\frac{23t^2+1}{24},\qquad z=\frac{\pi\sqrt{23}}{6}.
+\]
+The index is integral since \(t^2\equiv1\pmod{24}\). The leading term of the
+convergent Hardy--Ramanujan--Rademacher expansion \cite{rad} yields, for one
+absolute \(c_1>0\),
+\[
+ p(n(t)) = C_*\;t^{-2} e^{zt}\left(1-\frac1{zt}\right)
+                (1+O(e^{-c_1t})),\qquad C_*=\frac{\sqrt{12}}{23}.       \tag{1}
+\]
+For clarity, at an arbitrary index \(n\) put \(w=\pi\sqrt{24n-1}/6\).
+After removing the common factor \(\sqrt{12}/(24n-1)\), the \(k\)-th summand
+is
+\[
+ \frac{A_k(n)}{\sqrt k}\left[(1-k/w)e^{w/k}+(1+k/w)e^{-w/k}\right].
+\]
+Here \(A_1(n)=1\) and \(\lvert A_k(n)\rvert\le k\) directly from the
+definition as a sum of unit complex numbers. The bracket equals
+\(2(\cosh v-\sinh v/v)\) with \(v=w/k\).
+For \(2\le k\le w\) it is \(O(e^{w/2})\), while for \(k>w\)
+it is \(O((w/k)^2)\) by the Taylor series at zero. The total of both tails
+is \(O(w^{3/2}e^{w/2})\), and the negative exponential in the first
+summand is negligible. At \(n=n(t)\) this gives (1).
+
+\newpage
+\paragraph{Polynomials from equal products.}
+Let \(T\) be a large integer and let \(\mathcal T\) be any set of \(M\) integers in \([T,2T]\) coprime to 6. Fix \(1\le m\le\sqrt T\). Call two distinct \(m\)-element subsets with equal sums and equal products of the corresponding \(p(n(t))\) a \emph{collision}. Delete all shared elements from the subsets and call the disjoint remainders \(U,V\). They have the same positive size, their sums agree and
+\[
+        \prod_{t\in U}p(n(t))=\prod_{t\in V}p(n(t)).
+\]
+In (1) the cardinality and sum cause the factors \((C_*/z)^{|U|}\) and
+\(e^{z\sum_{t\in U}t}\) to cancel against those for \(V\). The remaining
+positive factors are \((zt-1)t^{-3}\) times the small relative errors.
+Define
+\[
+ P(X)=
+ \left(\prod_{t\in V}t^3\right)\prod_{t\in U}(tX-1)
+ -
+ \left(\prod_{t\in U}t^3\right)\prod_{t\in V}(tX-1).
+\]
+It is a nonzero integer polynomial: evaluate it at \(1/t_0\), where
+\(t_0\) is in exactly one of \(U,V\). Its degree is at most \(m\)
+and the logarithm of its coefficient \(\ell^1\) norm is \(O(m\log T)\).
+The product equality implies
+\[
+           |P(z)|\ \le\ \exp(-c_1T+O(m\log T)).
+\]
+Indeed the ratio of the products of the relative-error factors differs
+from 1 by \(O(me^{-c_1 T})\), and clearing the \(t^3\) denominators
+and bounding the two products of \(zt-1\) costs \(\exp(O(m\log T))\).
+
+For later use, choose absolute \(b>0\), \(B\ge 1\) such that every collision polynomial satisfies
+\[
+  \deg P\le m,\qquad \log\|P\|_1\le Bm\log T,\qquad |P(z)|\le e^{-bT}. \tag{2}
+\]
+Here \(\|\cdot\|_1\) is the sum of the absolute values of the coefficients. This is uniform because \(m\log T=o(T)\). In particular \(P\) is not constant.
+
+\paragraph{Counting prime exponents.}
+Assume \(M\gg T/\log T\), \(m\to\infty\), and no collision occurs. Among all \(\binom M m\) subsets of size \(m\) there are at most \(2Tm+1\)
+possible sums, so one sum class contains at least \(\binom M m/(2Tm+1)\)
+distinct subset products. Each is at most \(\exp(O(mT))\) by (1), so its
+exponent at any prime is at most \(C_3mT\). If the partition numbers attached to
+\(\mathcal T\) collectively have \(R\) prime divisors, unique factorization gives
+\[
+  \frac{\binom M m}{2Tm+1}\ \le\ (1+C_3mT)^R.
+\]
+Now \(\binom M m\ge (M/m)^m\) and \(\log(M/m)\ge (1/2-o(1))\log T\).
+The logarithm of the left side is therefore \(\gg m\log T\), while the logarithm
+of the right side is \(O(R\log T)\). Hence
+\(R\gg m\).
+Taking \(T=\lfloor\sqrt N/2\rfloor\) ensures \(n(t)\le N\) on \(\mathcal T\),
+so \(F(N)\ge R\gg m\).
+
+\newpage
+\section*{2. A common factor and a prime pool}
+Take as the initial pool \(\mathcal P\) all primes in \((T,2T]\), so \(|\mathcal P|\sim T/\log T\) by the prime number theorem. Set
+\[
+      m=\left\lfloor \eta\sqrt{T/\log T}\right\rfloor
+\]
+for a sufficiently small fixed \(\eta>0\). We exhibit a subset \(\mathcal T\subseteq\mathcal P\) of size \(\gg T/\log T\) in which no collision occurs. If there is no collision already, take the whole pool.
+
+\paragraph{Selecting a factor.}
+Otherwise fix one collision polynomial \(P_0\) and write
+\(P_0=c\prod_i A_i\) with \(c\in\mathbb Z\setminus\{0\}\) and primitive irreducible polynomials \(A_i\in\mathbb Z[X]\) of positive degree, repeated with multiplicity. Put
+\[
+ d_i=\deg A_i,\quad h_i=\log\|A_i\|_1,\quad w_i=d_i\log T+h_i.
+\]
+We have \(\sum_i w_i\le C m\log T\) for an absolute \(C\). Indeed, for a polynomial \(G=a\prod_{j=1}^r(X-\rho_j)\) its Mahler measure
+\(\mathcal M(G)=|a|\prod_j\max(1,|\rho_j|)\) is multiplicative, with
+\[
+ \|G\|_1\le 2^r\mathcal M(G),\qquad
+ \mathcal M(G)\le\|G\|_1.
+\]
+The first bound follows by multiplying coefficient norms, the second by Jensen's formula, since \(\log\mathcal M(G)\) is the mean of \(\log|G|\) on the unit circle. Thus \(\sum_i h_i\le m\log 2+\log\|P_0\|_1\), proving the claim by (2).
+
+There is a factor \(A=A_i\) with \(d=d_i\), \(h=h_i\), \(w=w_i\) satisfying
+\[
+ |A(z)|\le\exp\left(-\frac{\kappa T w}{m\log T}\right),\qquad \kappa=b/(2C).
+\]
+Otherwise multiplying the strict reverse inequalities gives \(|P_0(z)|>e^{-bT/2}\), contradicting (2). Every collision polynomial \(P\) also satisfies this displayed bound in place of \(A\), since \(w\le C m\log T\).
+
+\paragraph{One factor divides every collision polynomial.}
+For any such \(P\), of degree \(r\le m\), form the Sylvester matrix of \(A,P\) using the coefficient rows of \(X^j A\) for \(0\le j<r\) and \(X^jP\) for \(0\le j<d\), in ascending powers. Replace its constant column by the vector of row evaluations at \(z\). The determinant does not change, since the new column equals the old one plus a linear combination of the rest. Each new entry has absolute value at most
+\(\max(1,|z|)^m\exp(-\kappa T w/(m\log T))\).
+Every cofactor is at most \(\|A\|_1^r\|P\|_1^d\) in absolute value by Hadamard's inequality. Expanding along the column gives
+\[
+ |\operatorname{Res}(A,P)|
+ \le (2m)\max(1,|z|)^m
+ \exp\left(mh+Bdm\log T-\frac{\kappa T w}{m\log T}\right).
+\]
+Since \(w=d\log T+h\ge\log T\), the right side is at most
+\(\exp((C'-\kappa/\eta^2)mw)\) for an absolute \(C'\), using \(m^2\log T\le\eta^2 T\). Choose \(\eta\) so this is less than one. The resultant is an integer, so it vanishes. Irreducibility and Gauss's lemma imply \(A\mid P\) in \(\mathbb Z[X]\).
+
+\paragraph{Removing all collisions.}
+Discard primes dividing the leading coefficient of \(A\). At most \(h/\log T=O(m)\) are lost. Write \(\mathcal P'\) for the remaining pool. For \(t\in\mathcal P'\), reduction modulo \(t\) preserves the degree \(d\ge1\) of \(A\). The elements \(u\in\mathcal P'\setminus\{t\}\) are distinct nonzero residues modulo \(t\): they are primes, and their interval has length \(T<t\).
+
+For each \(t\in\mathcal P'\), if any \(u\in\mathcal P'\setminus\{t\}\) satisfies \(A(u^{-1})=0\) in \(\mathbb F_t\), choose just one and draw an edge \(t\to u\). The underlying simple graph has an independent set \(\mathcal T\) of size at least \(|\mathcal P'|/3\). In fact each induced subgraph has at most as many edges as vertices, hence has a vertex of degree at most two when nonempty; removing these successively and coloring in reverse gives a proper three-coloring.
+
+If a collision occurred within \(\mathcal T\), form \(P\) after deleting common elements as above. Choose any \(t\in U\). In \(\mathbb F_t[X]\) we have
+\[
+ P(X)\equiv -\left(\prod_{v\in V}v^3\right)
+              \prod_{u\in U\setminus\{t\}}(uX-1).
+\]
+The scalar is nonzero. As \(A\mid P\) and \(d>0\), the reduction of \(A\) has a root and every such root is \(u^{-1}\) for some \(u\in U\setminus\{t\}\). By distinctness of the residues, the edge chosen from \(t\) necessarily ends in \(U\), contradicting independence. This proves the promised collision-free property. Since \(|\mathcal T|\gg T/\log T\), Section 1 now yields
+\[
+ F(N)\gg m\gg\sqrt{T/\log T}\gg N^{1/4}/\sqrt{\log N},
+ \qquad T=\lfloor\sqrt N/2\rfloor. \qquad\square
+\]
+
+\section*{3. Short blocks of the partition sequence}
+For \(X>1\) and \(Y>0\) let \(F(X;Y)\) count the distinct primes dividing at least one \(p(n)\) with \(X<n\le X+Y\). This counts all primes in that block, not just those making their first appearance there.
+\begin{corollary}
+For fixed \(0<\theta<1\) and all sufficiently large \(X\),
+\[
+ F\big(X;X^{(1+\theta)/2}\big)\gg_\theta
+ \begin{cases}
+ X^{\theta/2}/\log X,&0<\theta<1/2,\\[2pt]
+ X^{1/4}\log\log X/(\log X)^{3/2},&\theta=1/2,\\[2pt]
+ X^{1/4}/\sqrt{\log X},&1/2<\theta<1.
+ \end{cases}
+\]
+\end{corollary}
+\paragraph{A prime label for each selected parameter.}
+Put \(T=\lceil\sqrt{24X/23}\rceil\), \(H=\lfloor T^\theta/10\rfloor\). Then for \(T<t\le T+H\), we have \(X<n(t)\le X+X^{(1+\theta)/2}\) for large \(X\): indeed \(n(T)-X=O(T)\), while \(n(T+H)-n(T)\le3TH\) and \(3TH\le (3/10)T^{1+\theta}\).
+
+Among the \(L=H/6+O(1)\) integers \(t\equiv1\pmod 6\) in this interval, \(\gg_\theta H\) have a prime divisor \(q_t>H\). To see this, the logarithm of their total product is at least \(L\log T\). The contribution from primes \(p\le H\) is at most
+\[
+   \log(L!)+\pi(H)\log(2T)\le L\log H+O_\theta(H).
+\]
+Indeed, \(2,3\) do not occur and for any other prime power \(p^j\le 2T\), at most \(\lfloor L/p^j\rfloor+1\) terms are divisible by \(p^j\), by counting consecutive indices of the progression. Sum the floor terms by Legendre's formula and the extra terms using \(\pi(H)\ll H/\log H\). The remaining contribution is at least \((1-\theta)L\log T-O_\theta(H)\). Each term supplies at most \(\log(2T)\), proving the claim.
+
+\paragraph{The graph with prime labels.}
+Take all parameters just found as the initial pool, choosing one such \(q_t\) for each \(t\). These labels are distinct, and for fixed \(t\) all other parameters are distinct nonzero residues modulo \(q_t\), since their span is at most \(H<q_t\). Put
+\[
+    m=\left\lfloor\eta_\theta\min\{H,\sqrt{T/\log T}\}\right\rfloor.
+\]
+Choose \(\eta_\theta>0\) sufficiently small in terms of \(\theta\). If there is any collision, the same common factor \(A\) exists by Section 2, since that argument used only (2) and the upper bound on \(m\). Discard parameters whose label divides its leading coefficient. This costs at most \(h/\log H=O_\theta(m)\) parameters. By decreasing \(\eta_\theta\) if necessary, at least half the pool remains.
+
+Use the same directed graph with reduction modulo \(q_t\) in place of reduction modulo \(t\). The displayed reduction in Section 2 holds verbatim modulo \(q_t\) because \(q_t\mid t\) and \(q_t\) divides none of the other parameters. An independent set is again collision-free. We therefore have a pool of size \(M\gg_\theta H\) with no collisions (also immediate if none existed initially), with \(M\ge2m\) by our choice of \(\eta_\theta\).
+
+\paragraph{Counting within the block.}
+The first counting inequality in Section 1 uses no lower bound on \(M\) beyond \(M\ge m\). As \(m\gg_\theta\min\{H,\sqrt{T/\log T}\}\) grows faster than \(\log T\), it gives
+\[
+ F\big(X;X^{(1+\theta)/2}\big)
+ \gg \frac{m\log(M/m)-O(\log T)}{\log T}
+ \gg \frac{m\log(M/m)}{\log T}.
+\]
+For \(\theta<1/2\) use \(M/m\ge2\); for \(\theta=1/2\) use \(M/m\gg\sqrt{\log T}\); and for \(\theta>1/2\) use \(\log(M/m)\gg_\theta\log T\). This proves the corollary. In particular, choosing \(\theta=1/2+\min\{\varepsilon,1/4\}\) proves the claim in the introduction. \(\square\)
+
+\section*{4. Independent argument via a measure for \(\pi\)}
+For the slightly weaker \(F(N)\gg N^{1/4}/\log N\), use the full pool of integers in \([T,2T]\) coprime to 6, of size \(T/3+O(1)\). Set \(m=\lfloor\eta\sqrt T/\log T\rfloor\) for a sufficiently small absolute \(\eta>0\). Suppose a collision occurs and take \(P\) as in Section 1.
+
+The integer polynomial
+\[
+         Q(X)=6^{2m} P(\sqrt{23}\,X/6)\,P(-\sqrt{23}\,X/6)
+\]
+is nonzero, of degree at most \(2m\), with logarithmic coefficient
+height \(O(m\log T)\). The coefficients are integral because odd powers
+cancel and the even powers of \(\sqrt{23}\) are integers, while \(6^{2m}\)
+clears all denominators. Thus
+\[
+ |Q(\pi)|\ \le\ \exp(-c_1 T+O(m\log T)).
+\]
+Waldschmidt's transcendence measure for \(\pi\) \cite[Corollary~3.2]{wal}
+gives a constant \(C_0\) for which
+\[
+  \log|Q(\pi)|\ \ge\
+   -C_0 D\bigl(\log H+D\log D\bigr)(1+\log D)
+\]
+for \(D\ge2\) and \(H\ge16\) bounding the degree and coefficient height.
+With \(D=2m\) this is \(\ge -C_2m^2(\log T)^2\ge-C_2\eta^2 T\).
+Choose \(\eta\) so \(C_2\eta^2<c_1/2\). The upper and lower bounds
+then contradict each other for large \(T\). Thus no collision occurs in this pool. The counting argument in Section 1 gives \(R\gg\sqrt T/\log T\), proving the stated alternative bound. \(\square\)
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \href{https://www.erdosproblems.com/1106}{Erd\H{o}s Problem 1106}.
+\bibitem{CL} J. Cilleruelo and F. Luca, \href{https://doi.org/10.4064/aa156-1-4}{On the largest prime factor of the partition function of \(n\)}, Acta Arith. \textbf{156} (2012), p.~29, Eq.~(1.1).
+\bibitem{rad} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/27.14}{Rademacher series for the partition function}, Eqs.~27.14.9--10.
+\bibitem{wal} M. Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf\#page=8}{Transcendence measures for exponentials and logarithms},
+J. Austral. Math. Soc. (A) \textbf{25} (1978), 445--465.
+\end{thebibliography}
+\end{document}
+

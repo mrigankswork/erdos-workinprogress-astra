@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{165862}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s \#1204 \quad$\vert$\quad Mean bound}}
+\fancyhead[R]{\small Research draft \quad 13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+{\LARGE\bfseries An asymmetric prime construction for the mean\par}
+\vspace{6pt}
+An admissible tuple is a set of distinct nonnegative integers missing at least one residue modulo every prime. Write $B(k)$ for the minimum mean of such a $k$-tuple. This note addresses the mean part of \href{https://www.erdosproblems.com/1204}{Erd\H{o}s problem 1204}.
+
+\textbf{Proposition.} Let $t$ be the positive solution of $te^t=e^{-1}$. Then
+\[
+\boxed{B(k)\le \frac{k}{2}(\log k+\log\log k)-Ck
+      +O\!\left(\frac{k}{\sqrt{\log\log k}}\right),\qquad
+ C=\frac34+\frac{t+\log(1+t)}2.}
+\]
+Here $C=1.01206216\ldots$. In comparison, halving the symmetric Hensley--Richards diameter bound gives $(1+\log 2)/2=0.84657359\ldots$ in place of $C$ \cite[\S10.2.2, (150)]{P}. The difference comes from putting only about $21.78\%$ of the primes on the negative side before translation. This does not decide the leading constant. Konyagin \cite[slide 21]{K} announced a larger-order improvement for the diameter, which if used would also improve this mean bound by reflection. We do not rely on that announcement or claim this is the best possible bound.
+
+\section*{1. An elementary supply of admissible prime tuples}
+We include a covering argument for the part of the Hensley--Richards construction we need. The only analytic inputs are the standard prime number theorem with its classical error term and $\sum_{p\le u}1/p=O(\log\log u)$, which follows by partial summation. All logarithms are natural.
+
+\begin{lemma}
+For every fixed $D>0$ and all sufficiently large $X$, there is an integer $u$ such that each $u+j$, $1\le j\le Y=\lceil DX\sqrt{\log X}\rceil$, has a prime divisor at most $X$.
+\end{lemma}
+\begin{proof}
+Choose one class modulo each prime at most $X$ to cover the indices $j$. Put $v=\log X$, $w=\exp(v^{2/3})$. Use class zero for primes in $(w,X/2]$. Every index still uncovered is either $w$-smooth (all its prime factors are at most $w$) or of the form $dq$ with a prime $q>X/2$ and $d\le 2Y/X$. The number of smooth indices is at most, for $\sigma=1-1/\log w$,
+\[
+ Y^\sigma\prod_{p\le w}(1-p^{-\sigma})^{-1}
+ \le Y\exp\{-\log Y/\log w+O(\log\log w)\}=o(X/v).
+\]
+Indeed $p^{-\sigma}\le e/p$ for $p\le w$ and $\sigma\to1$. The other indices number at most
+\[
+ \sum_{d\le 2Y/X}\pi(Y/d)
+ \ll_D \frac{Y\log v}{v}\ll_D X\frac{\log v}{\sqrt v}.
+\]
+For primes at most $w$ choose residue classes uniformly and independently. The expected surviving fraction is
+$\prod_{p\le w}(1-1/p)\le(\sum_{n\le w}1/n)^{-1}\ll v^{-2/3}$
+by the Euler product. Thus some choice leaves $o(X/v)$ indices. Assign each a distinct prime from $(X/2,X]$ and cover it with that prime. The Chinese remainder theorem now provides $u$ such that $-u$ belongs to each chosen class.
+\end{proof}
+
+\begin{lemma}
+For large $x$ put $y=x/(\log x\sqrt{\log\log x})$. The set of signed primes $\{\pm q:y<q\le x\}$ omits a residue modulo every prime.
+\end{lemma}
+\begin{proof}
+For $p\le y$ omit zero. For $p>y$, put $X=(\log x)/2$ and $P=\prod_{q\le X}q$, with $q$ prime. By the prime number theorem $P=x^{1/2+o(1)}<y$. Use Lemma 1 with $D=10$ and choose $b\equiv up\bmod P$ with $-x-P\le b<-x$. Every integer congruent to $b$ modulo $p$ in $[-x,x]$ equals $b+jp$ with
+\[
+ 1\le j\le 2x/p+1\le 10X\sqrt{\log X}
+\]
+for large $x$. Some prime $q\le X$ divides $u+j$, so $q\mid b+jp$. This excludes every signed prime of absolute value greater than $y$, as required.
+\end{proof}
+
+\section*{2. Optimizing the split}
+Take $x=2k\log k$, $m=\pi(y)=O(k/(\log k\sqrt{\log\log k}))$, and $0<\alpha<1$ fixed. Let $a=\lfloor\alpha k\rfloor$, $b=k-a$, $\beta=1-\alpha$. If $p_n$ is the $n$th prime, $p_{m+k}\le x$ for large $k$. Select the negatives of the primes with indices $m+1,\ldots,m+a$ and the positives with indices $m+1,\ldots,m+b$. By Lemma 2 this set is admissible. Translating by $p_{m+a}$ makes it nonnegative, with mean
+\[
+ p_{m+a}+\frac{P_{m+b}-P_{m+a}}{k}, \qquad P_n=\sum_{i=1}^n p_i .
+\]
+The prime number theorem gives $p_n=n(\log n+\log\log n-1+O(\log\log n/\log n))$ and, by summation, $P_n=\tfrac12 n^2(\log n+\log\log n-\tfrac32+O(\log\log n/\log n))$. Substitution, with the shift $m$ contributing $O(m\log k)$ at this precision, gives
+\[
+ B(k)\le \tfrac12 k(\log k+\log\log k)+k f(\alpha)+O_\alpha(k/\sqrt{\log\log k}),
+\]
+\[
+ f(\alpha)=-\tfrac34+\tfrac12\alpha+
+ (\alpha-\tfrac12\alpha^2)\log\alpha+\tfrac12\beta^2\log\beta.
+\]
+Its derivative $1+\beta\log(\alpha/\beta)$ changes sign from negative to positive exactly once: setting $t=\alpha/\beta$ reduces the root condition to $\log t+t+1=0$, strictly increasing in $t$. At $\alpha=t/(1+t)$ one obtains $f(\alpha)=-C$, proving the claim. \hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{P} D.~H.~J. Polymath, \href{https://arxiv.org/pdf/1407.4897}{Variants of the Selberg sieve, and bounded intervals containing many primes}, \emph{Res. Math. Sci.} 1 (2014), 12.
+\bibitem{K} S. Konyagin, \href{https://www.mathnet.ru/PresentFiles/37229/Konyagin_slides.pdf}{A construction of A. Schinzel: many numbers in a short interval without small prime factors}, lecture, Moscow, 29 November 2022.
+\end{thebibliography}
+\end{document}

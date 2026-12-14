@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{165862}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s \#1103 \quad$\vert$\quad Construction}}
+\fancyhead[R]{\small Research draft \quad 13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\delta}
+\newcommand{\oc}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks
+\begin{document}
+{\LARGE\bfseries Infinite sets with squarefree pairwise sums\par}
+\vspace{4pt}
+{\large Reaching the finite logarithmic lower bound on all scales\par}
+\vspace{7pt}
+\textbf{Scope.} This is a proposed construction for the upper-growth side of
+\href{https://www.erdosproblems.com/1103}{Erd\H{o}s problem 1103}.
+It does not determine the optimal growth rate. The proof below uses only elementary probability, the Chinese remainder theorem, and a standard estimate for the number of primes. All logarithms are natural.
+
+Call a set of positive integers \emph{good} if all sums of two of its members, including doubles, are squarefree. Write $A(X)=|A\cap[1,X]|$.
+\begin{theorem}\label{main}
+Put $c=10^{-12}$. There is an infinite good set with
+\[
+ A(X)\sim c(\log X)^2\log\log X.
+\]
+Equivalently for the logarithms of its increasing enumeration,
+$\log a_j\sim\sqrt{2j/(c\log j)}$.
+In fact, let $E$ be any finite good set and let $x_j>0$ be any fixed nondecreasing sequence tending to infinity with
+\[
+ \#\{j:x_j\le X\}\le c(\log X)^2\log\log X
+ \quad\text{for every sufficiently large }X.
+ \tag{1}
+\]
+Then for some $J$ there are strictly increasing integers $b_j$, $j\ge J$, such that
+\[
+ x_j<b_j\le x_j+x_j^{999/1000},
+ \qquad E\cup\{b_j:j\ge J\}\text{ is good},
+ \qquad b_J>\max(E\cup\{0\}).
+\]
+\end{theorem}
+
+\textbf{Context.} Konyagin \cite[Theorem 3]{K} constructs a finite good set of size $\gg (\log N)^2\log\log N$ in $[1,N]$. Van Doorn and Tao \cite[\S1.3]{VT} suggest that this order might also be attained by a single infinite set. Hu's July 2026 note \cite{Hu} claims the infinite lower bound $\gg(\log N)^2$. We do not use its analytic sieve input.
+
+\textbf{Idea.} Use Konyagin's random choice of one residue from each opposite pair modulo each odd prime square, but make one global choice for all stages. A prime $p$ becomes active when it first falls below a growing threshold $z$. Later selections respect its sign. Earlier selections need not, so we explicitly sieve out their opposite residues. Their number is $O(cp^2/(\dd^2\log p))$, where $\dd=1/200$. This makes the extra sieve affordable. For this to work, the random set needs a distribution estimate even at moduli sharing factors with the active primes.
+
+\section*{1. A simultaneous distribution estimate}
+
+At stage $n$ put $N=2^n$, $L=\log N$, $z=\dd L\log L$, and let $\PP$ consist of the odd primes $p\le z$. Set $t=|\PP|$ and $P=\prod_{p\in\PP}p$. We use only large $n$; then the bound $\pi(y)\le 2y/\log y$ for large $y$ gives $t\le L/100$.
+
+Fix $e\in\{1,3\}$. For each odd prime $p$, independently choose one member of every pair $\{a,-a\}$ of nonzero residues modulo $p^2$ by a fair coin, all coins independent. Call the resulting set $R_p$. For an interval $I=(x_j,x_j+x_j^{999/1000}]$ with $N/2<x_j\le N$, write $H=|I\cap\mathbb Z|$ and
+\[
+ S(I)=\{m\in I\cap\mathbb Z:m\equiv e\pmod 4,\ m\bmod p^2\in R_p\ \ (p\in\PP)\},\qquad
+ Y=\frac{H}{4}\,2^{-t}\prod_{p\in\PP}(1-p^{-2}).
+\]
+Uniformly over these intervals, $H\gg N^{.999}$ and $Y\gg N^{.992}$, since $(\log 2)/100<.007$ and $\prod_p(1-p^{-2})>0$.
+
+For odd primes $p$ define the probability weights
+\[
+ w_p(a)=
+ \begin{cases}
+ 2\ind_{a\in R_p}/(p^2-1),&p\le z,\\
+ 1/p^2,&p>z.
+ \end{cases}
+\]
+For odd squarefree $d$, write $w_d(a)=\prod_{p\mid d}w_p(a\bmod p^2)$; the empty product is one.
+
+\begin{lemma}\label{dist}
+With probability one, for every sufficiently large stage $n$, every target interval at that stage, every odd squarefree $d\le N^{1/20}$, and every residue $a\bmod d^2$,
+\[
+ \#\{m\in S(I):m\equiv a\bmod d^2\}=Yw_d(a)+O(N^{3/4}).
+ \tag{2}
+\]
+The implied constant is absolute.
+\end{lemma}
+\begin{proof}
+Fix $I,d,a$ and put $Q=\prod_{p\in\PP,\,p\nmid d}p$, $s=\omega(Q)$. If any active $p\mid d$ disallows $a$, both sides' main quantities are zero. Otherwise the conditions at those primes are automatic. To bound the error without conditioning on the final choices, ignore their coins and count on the deterministic set
+\[
+ U=\{m\in I\cap\mathbb Z:m\equiv e\bmod4,\ m\equiv a\bmod d^2,\
+ p^2\nmid m\ (p\mid Q)\}.
+\]
+By inclusion-exclusion and the Chinese remainder theorem,
+\[
+ |U|=\frac{H}{4d^2}\prod_{p\mid Q}(1-p^{-2})+O(2^s).
+\]
+Let $Z$ count the elements of $U$ accepted by every $p\mid Q$. The expectation $2^{-s}|U|$ has main term $Y w_d(a)$ whenever $a$ is allowed at all active $p\mid d$, with error $O(1)$. When the residue is disallowed, no estimate for $Z$ is needed.
+
+For $m,m'\in U$ and $p\mid Q$ the joint acceptance probability at $p$ is
+\[
+ \tfrac14\big(1+\ind_{m'\equiv m\ (p^2)}-\ind_{m'\equiv -m\ (p^2)}\big).
+\]
+Expand over the primes and subtract $(\E Z)^2$. For each nonempty subset $D$ of the primes of $Q$ and choice of signs $\eta_p\in\{-1,1\}$ on $D$, the corresponding term, apart from $4^{-s}\prod_{p\in D}\eta_p$, counts $(m,m')\in U^2$ with $m'\equiv\eta_pm\bmod p^2$ for $p\in D$. For fixed $m$ and $q=\prod_{p\in D}p$, the number of such $m'$ is
+\[
+ \frac{H}{4d^2q^2}\prod_{p\mid Q/q}(1-p^{-2})+O(2^{s-|D|}).
+\]
+Indeed the prescribed residues at $p\mid q$ are nonzero, and all remaining restrictions follow by inclusion-exclusion with pairwise coprime moduli. The main term is independent of the signs, hence cancels. This computation includes $m=m'$; no diagonal correction is needed. Thus
+\[
+ \V Z\ll 4^{-s}|U|\sum_{\varnothing\ne D\subseteq\{p:p\mid Q\}}2^{|D|}2^{s-|D|}
+ \le |U|\ll N
+\]
+up to an absolute constant. Chebyshev now gives exceptional probability $O(N^{-1/2})$ for each triple $I,d,a$. By (1) there are at most $O(L^2\log L)$ intervals and $\sum_{d\le N^{1/20}}d^2\ll N^{3/20}$ pairs $(d,a)$. The union bound is summable over dyadic $N$. The first Borel--Cantelli lemma proves (2) simultaneously; independence between stages is not needed.
+\end{proof}
+
+\section*{2. Which residues must still be removed?}
+
+Every member of $E$ is odd by the condition on doubles, and all members share one residue $e\bmod4$, since opposite odd residues would sum to a multiple of four. If $E$ is empty use $e=1$. For every odd $p$, the residues of $E$ modulo $p^2$ contain neither zero nor an opposite pair. Fix $P_0$ sufficiently large that
+\[
+ |E|\le \frac{c\,p^2}{\dd^2\log p}\qquad(p>P_0).
+\]
+Require the coins at all odd primes $p\le P_0$ to allow every member of $E$. This event has positive probability and involves only finitely many coins. Fix one outcome satisfying this requirement and the probability-one conclusion of Lemma~\ref{dist}.
+
+Process all targets beginning at a sufficiently large whole stage, in order of their indices. Suppose the good set $F$ consists of $E$ and the integers selected so far. Each prior selection respected every prime active at its own stage. At the current stage $|F|+1\le 2cL^2\log L$ for all sufficiently large $n$, by (1), and all elements of $F$ are at most $2N$. The new integer must lie in $S(I)$. For each odd prime $p$ let
+\[
+ \mathcal B_p=\{0\}\cup\{-a\bmod p^2:a\in F\},
+ \qquad \beta_p=\sum_{b\in\mathcal B_p}w_p(b).
+\]
+For active $p$ only forbidden residues \emph{inside} $R_p$ contribute. All selected integers from stages where $p$ was already active have opposites outside $R_p$. If the last earlier stage where $p$ was inactive had logarithmic scale $L'$, the total number selected up to that stage is at most $c(L')^2\log L'$. Since $z'=\dd L'\log L'<p$ and $u^2/\log u$ increases for large $u$,
+\[
+ c(L')^2\log L'=\frac{c(z')^2}{\dd^2\log L'}
+ \le \frac{2c(z')^2}{\dd^2\log z'}
+ \le \frac{2c p^2}{\dd^2\log p}.
+\]
+If no selected stage predates activation, this contribution is zero. Adding the possible conflicts with $E$ and using $2/(p^2-1)\le 3/p^2$ gives
+\[
+ \beta_p\le
+ \begin{cases}
+ 9c/(\dd^2\log p),&3\le p\le z,\\
+ 2cL^2\log L/p^2,&p>z .
+ \end{cases}
+ \tag{3}
+\]
+In particular every $\beta_p\le 1/2$.
+
+\section*{3. An elementary sieve and the large-prime tail}
+
+Write $W=L^4$, and let $r$ be the largest odd integer at most $L/(200\log L)$. Put $T=\sum_{3\le p\le W}\beta_p$ and $V=\prod_{3\le p\le W}(1-\beta_p)$, with sums and products over primes. For large $z$,
+\[
+ \sum_{3\le p\le z}\frac{1}{\log p}\le\frac{5z}{(\log z)^2},
+ \qquad
+ \sum_{p>z}\frac{1}{p^2}\le \frac{4}{z\log z}.
+\]
+The first follows by splitting at $\sqrt z$ and the second by partial summation, both using $\pi(u)\le2u/\log u$. By (3), $\log z\ge\log L$ eventually, and hence
+\[
+ T\le \frac{53c}{\dd}\frac{L}{\log L}\le r/100,\qquad
+ V\ge e^{-2T}=N^{-o(1)}.
+ \tag{4}
+\]
+In particular $YV\gg N^{.992-o(1)}$.
+
+We count elements of $S(I)$ that avoid all $\mathcal B_p$ for $3\le p\le W$. Use the odd Bonferroni truncation at $r$ for a lower bound, and the even truncation at $r-1$ for an upper bound. Every product $d$ of primes in either truncation satisfies $d\le W^r\le N^{.02}$. By (2) and the Chinese remainder theorem the main term for a specified set of primes is $Y\prod_{p\mid d}\beta_p$. The total absolute error in either truncation is
+\[
+ \ll N^{3/4}\sum_{d\le N^{.02}}d^2\ll N^{.81}.
+\]
+The number of admissible combinations of forbidden residues at $d$ was bounded above by $d^2$; thus no independence of the sets $\mathcal B_p$ from the coins is assumed. The main term of either truncation divided by $Y$ differs from $V$ by at most
+\[
+ \sum_{\nu\ge r}\frac{T^\nu}{\nu!}
+ \le 2(eT/r)^r=o(V)
+\]
+by (4). Consequently at least $(1-o(1))YV$ candidates remain.
+
+For each prime $W<q\le N^{.02}$ and each $b\in\mathcal B_q$, apply the upper truncation again within $m\equiv b\bmod q^2$. Now $dq\le N^{.04}$, so (2) still applies. There are still at most $d^2$ residue choices per $d$, and the additional main-term factor is $1/q^2$. The number of candidates lost is at most
+\[
+ (1+o(1))YV\cdot 2cL^2\log L\sum_{q>W}q^{-2}
+ +O(N^{.81}N^{.02}L^2\log L)=o(YV).
+\]
+Finally $m\le2N$ and $a\le2N$ for $a\in F$, so only $q\le 2\sqrt N$ can have $q^2\mid m$ or $q^2\mid m+a$. For $q>N^{.02}$ the elementary bound $H/q^2+1$ in one class suffices: the loss is
+\[
+ \ll (|F|+1)(N^{.98}+\sqrt N)=o(YV).
+\]
+Excluding $F$ itself costs at most $|F|=o(YV)$. At least one candidate exists. It gives squarefree sums with every member of $F$ and with itself, since its residue modulo four is $e$ and the forbidden classes covered every odd prime. This completes each induction step uniformly in the choices made earlier.
+
+\section*{4. Ordering and the counting function}
+
+Sort the selected tail. Its $j$-labelled term still belongs to $(x_j,x_j+x_j^{999/1000}]$: at most $j-J$ of the selections can be at most $x_j$, and at least $j-J+1$ are at most its upper endpoint. All exceed $\max(E\cup\{0\})$ by taking the starting stage large. This proves the prescription claim.
+
+For the counting statement take $x_j=\exp(u_j)$ where $u_j>1$ is the unique root of $c u_j^2\log u_j=j$. These targets have counting function $\lfloor c(\log X)^2\log\log X\rfloor$ for large $X$. Since $x_j<b_j\le 2x_j$, comparison at $X$ and $X/2$ yields the same asymptotic for $A(X)$; the finite prefix and missing initial indices affect the count by $O(1)$. Inverting, $\log u_j\sim(\log j)/2$, which gives the claimed logarithmic growth. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{K} S.~V. Konyagin, \href{https://doi.org/10.1070/IM2004v068n03ABEH000486}{Problems on the set of squarefree numbers}, \emph{Izv. Math.} 68 (2004), 493--520, especially Theorem 3 and \S\S6--7.
+\bibitem{VT} W. van Doorn and T. Tao, \href{https://arxiv.org/pdf/2512.01087v2}{Growth rates of sequences governed by the squarefree properties of their translates}, arXiv:2512.01087v2, \S1.3.
+\bibitem{Hu} X. Hu, \href{https://github.com/hxypqr/squarefree-pairwise-sums}{A logarithmic-square construction for squarefree pairwise sums}, July 2026, public research note.
+\end{thebibliography}
+\end{document}
+

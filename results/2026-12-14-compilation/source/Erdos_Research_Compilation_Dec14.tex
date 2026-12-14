@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[a4paper,margin=22mm,top=24mm,bottom=22mm]{geometry}
+\usepackage{xcolor,booktabs,tabularx,enumitem,fancyhdr}
+\definecolor{navy}{HTML}{173350}
+\definecolor{teal}{HTML}{11685E}
+\definecolor{graytext}{HTML}{425267}
+\definecolor{light}{HTML}{ECF5F3}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{16pt}
+\setlist[itemize]{leftmargin=17pt,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=20pt,itemsep=4pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily ERD\H OS PROOF SEARCH}
+\fancyhead[R]{\small\color{graytext}\sffamily 14 DECEMBER 2026}
+\fancyfoot[L]{\small\color{graytext}\sffamily Research compilation \quad / \quad private draft}
+\fancyfoot[R]{\small\color{teal}\sffamily \thepage}
+\newcommand{\sect}[2]{\vspace*{2mm}{\small\sffamily\bfseries\color{teal}#1}\par
+ {\huge\bfseries\color{navy}#2}\par\vspace{3mm}}
+\newcommand{\tlabel}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcommand{\file}[1]{\begingroup\def\_{\textunderscore\allowbreak}\ttfamily\footnotesize #1\endgroup}
+\newcommand{\ee}[1]{\href{https://www.erdosproblems.com/#1}{\##1}}
+\newcommand{\LL}{\operatorname{lcm}}
+\begin{document}
+\sect{RESULTS AT A GLANCE}{Seven passes on Erd\H{o}s problems}
+{\large 14 December 2026}\par
+This compilation covers seven research passes and the checked follow-ons from the seventh pass. Earlier sprints establish context but are not counted as results in this report.
+
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Bottom line: no targeted conjecture was fully proved or disproved.} The search did produce all-height exclusions, new asymptotic bounds, exact finite certificates, and reductions that identify what still has to be proved.}}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}p{22mm}X@{}}
+\toprule
+\textbf{Problem} & \textbf{Strongest results from this window}\\
+\midrule
+\ee{677} & At length 8, excluded two full-degree product ratios at \emph{every} height. Excluded 22,147 perfect-power ratio classes across 352 lengths. Also bounded the exceptional set and proved at most one high candidate per ratio.\\[4pt]
+\ee{404} & At the fixed pair \(a=1,\ p=1009\), certified finite depth \(f(1,1009)>1.12\times10^{39}\), with no factorial repeated. At full limiting density, varying starts reach nearly one-third-power depth.\\[4pt]
+\ee{1103}, \ee{1109} & Constructed one infinite squarefree-sum set of size \(\sim10^{-30}(\log X)^2(\log\log X)^2\). Proved a reverse transfer from finite examples; the corrected general dilation exponent is \(36/25+\varepsilon\).\\[4pt]
+\ee{1106} & Proved \(F(N)\gg N^{1/4}/\sqrt{\log N}\) for the number of primes dividing the first \(N\) partition numbers, and power lower bounds in short blocks.\\[4pt]
+\ee{1056} & Raised the lower count of primes up to \(N!\) with three literal adjacent product-one intervals to \((3/2-o(1))N\). Proved an obstruction to very short adjacent pairs.\\[4pt]
+\ee{1192}, \ee{949} & A recursive-construction obstruction for higher-order bases, and a sufficient pairwise condition for the singular-cardinality case of the sum-free set problem. Neither is a general verdict.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{How to read the package.} The next pages distinguish unconditional partial theorems, exact certificates, relaxed results, and conditional criteria. The ZIP contains the underlying proof notes, TeX, available proof PDFs, and replay code. \file{INDEX.md} explains each file; \file{REPLAY.md} lists the checks and dependencies. No new claim here is represented as peer-reviewed, Lean-formalized, or certified first in the literature.
+
+\newpage
+\sect{01 \quad EQUAL LEAST COMMON MULTIPLES}{Erd\H{o}s \#677}
+Let \(P_k(n)=\prod_{i=1}^k(n+i)\) and \(M_k(n)=\LL(n+1,\ldots,n+k)\). The question is whether \(M_k(n)=M_k(m)\) can ever hold for disjoint blocks of the same length, \(m\ge n+k\). Write \(r=P_k(m)/P_k(n)\) for their product ratio.
+
+\tlabel{All-height exclusions.} For length 8, the two ratios \(21/5\) and \(15\) cannot occur. On the quartic quotient the six-component Hilbert-symbol values allowed at the small primes cannot match the real values, contradicting reciprocity. Neither ratio is a low-degree perfect power. An exact check of all 13 length-eight product-ratio classes also excludes a disjoint pair when the smaller start is below \(10^{1200}\), with no independent cap on the later start. That latter result is \emph{finite}; the other 11 classes are not all excluded beyond it.
+
+\tlabel{All-height sieve on residues.} An expanded reciprocity certificate leaves 7,536 ordered starting-residue pairs modulo 1680 out of the 1,103,360 allowed by product defects alone. This removes over 99\% of those \emph{residue pairs}, not 99\% of actual collisions. For the ratio \(35/3\), for example, it forces \(2n+9\equiv\pm7\) and \(2m+9\equiv\pm5\pmod{32}\).
+
+\tlabel{Perfect-power classes.} An analytic Runge bound plus an exact check below that bound excludes 22,147 admissible classes across 352 lengths, up to length 891. It covers every ratio of the form \((u/v)^d\) with \(d>1\) dividing \(k\), for \(k\le200\), and additionally the qualifying classes of residual degree \(k/d\le100\) at larger lengths. It does not exclude general ratios.
+
+\tlabel{Small cross-block alignments.} At any length, no reduced cross-block fraction \(a/b>1\) can have \(a+b\le11\) in a disjoint collision. In particular, the earlier block cannot contain a prime power times \(1,2,3\); the later block cannot contain a prime power times any integer from 1 through 6. The proof uses analytical exclusion above a cutoff and exact arithmetic below it.
+
+\tlabel{How many candidates can survive.}
+\begin{itemize}
+\item Across all heights, the number of equal-LCM pairs at fixed length \(k\), including overlaps, is at most \(\exp((\log 3+o(1))k/\log k)\). At a fixed ratio there are \(O(\log k\log\log(3k))\) disjoint pairs.
+\item For each \(k\ge3\) and admissible ratio, an effectively computable but unevaluated cutoff leaves at most one positive oriented product-equation point above it. This does not rule out that point or exclude smaller ones.
+\item At the same ratio, two candidates with doubled earlier centers \(X_1<X_2\) satisfy \(X_2\gg k^{-4}X_1^{3/2}\) in the stated range. A separate large-height theorem bounds them within one log-height window.
+\end{itemize}
+
+\tlabel{What's left.} The first isolated high point is still the obstacle. The all-height proofs concern specified ratio families and constraints. The finite length-eight search cannot settle the remaining classes.
+
+\textbf{Start with:} \file{Erdos\_677\_Eight\_Reciprocity.md}, \file{Erdos\_677\_Low\_Degree.md}, \file{Erdos\_677\_All\_Height\_Count.md}, and \file{Erdos\_677\_One\_Exception\_All\_Lengths.md}. All are in folder \file{677}, with the replay files.
+
+\newpage
+\sect{02 \quad STRUCTURE OF POSSIBLE COLLISIONS}{More on \#677}
+\tlabel{Thin exceptional set, all lengths.} For some \(c>0\), the number of positive starts \(\le X\) that can participate, on either side, in a disjoint collision is at most
+\[
+ O\!\left(X\exp\{-c(\log X)^{1/3}(\log\log X)^{2/3}\}\right).
+\]
+The fraction decays faster than every fixed inverse power of \(\log X\). The estimate does not imply the exceptional set is empty or finite. The underlying large-length exclusion covers starts up to \(\exp(c_0(\log k)^{3/2}/\sqrt{\log\log k})\) for large \(k\). The archive preserves earlier weaker bounds as supporting steps.
+
+\tlabel{Overlap estimates and cross-grid restrictions.} In the almost-all-starts ranges in the incidence notes, the sharp log-LCM overlap constant is \(1/2\). The notes also treat fixed incidence moments. For an actual collision in the large-height regime, cross-gcds become constrained: the allocated logarithmic masses are close to a \(k\times k\) grid of roughly equal masses. With \(L=\log(m+k)\), the dense-grid note bounds the total absolute deviation by \(O(k^2\sqrt L)\), and consequently forces distinct primes in almost all cells when \(L\) is sufficiently large compared with \(k^2\). Separate factorization and subproduct notes force many prime factors and exclude power ratios for certain proper subproducts at large heights.
+
+\tlabel{Limits of the techniques.}
+\begin{itemize}
+\item The primewise admissibility theorem gives local solutions for each separate prime in the admissible product-ratio equations. That explains why compatible congruences at one prime at a time do not suffice to rule out every ratio. Simultaneous reciprocity can do more, as the two length-eight exclusions show.
+\item The length-seven \emph{abc} notes obtain a restricted implication and identify the best quality \(35/31\) for the specified generic radical-charging route on the symmetric quotient. Neither supplies a checked contradiction for every possible first point.
+\item The general subproduct theorem and the finite length-seven reductions do not show that an actual collision would have to fall into one of the excluded subfamilies.
+\end{itemize}
+
+\tlabel{Reading path.} 
+\begin{enumerate}
+\item \file{Erdos\_677\_Determinant\_Method\_Exceptional\_Starts.md} for the thin exceptional set.
+\item \file{Erdos\_677\_Incidence\_Moments.md} and \file{Erdos\_677\_Dense\_Grid.md} for incidence and structure.
+\item \file{Erdos\_677\_Primewise\_Admissibility.md}, \file{Erdos\_677\_Subproduct\_Degrees.md}, and the \emph{abc} notes for supporting restrictions.
+\end{enumerate}
+
+The reference point is \href{https://aixiv.online/abs/2612.03214}{Julsgaard's length-five and length-six preprint}, which reports a full treatment through length 6 and a finite exclusion for length 7. Those are prior results, not a solve claimed here.
+
+\newpage
+\sect{03 \quad SUMS OF DISTINCT FACTORIALS}{Erd\H{o}s \#404}
+Let \(f(a,p)\) be the largest attainable \(p\)-adic valuation (or infinity) of a finite sum of distinct positive factorials whose first term is \(a!\). The target is \(f(a,p)=\infty\) at \emph{one ordinary integer \(a\) and one prime \(p\)}.
+
+\tlabel{The fixed-pair certificate.} For \(a=1,\ p=1009\),
+\[
+                  f(1,1009)\ge\sum_{j=1}^{13}(1009^j-1)
+                       >1.12\times10^{39}.
+\]
+This keeps both parameters fixed and uses distinct factorials. The exact bridge covers jumps through height 13. A tighter terminal construction uses only 960 spare positions and preserves two previously reserved alphabets through that step. It does not extend to unbounded heights.
+
+\tlabel{The growing-prime theorem.} For every sufficiently large prime \(p\), \(f(1,p)\ge \exp(c(\log p)^2)\) for some \(c>0\). The carry-entropy proof removes the iterated-log penalty from the first determinant bound. Allowing the prime to vary is essential to this result.
+
+\tlabel{Fixed prime, varying starts.} At \(p=17\), the p-adic successful-start set has dimension at least \(1-17^{-5}\), with lower bounds on the density of finite-precision integer starts. At \(p=1009\), the optimal limiting success fraction is already achieved at polynomial precision, uniformly in every \(N\)-term progression whose step is prime to \(p\). The later growing-block argument raises the precision to
+\[
+ N^\beta\exp(c\log N/\log\log N),\qquad
+ \beta=\tfrac13\!\left[1-1009^{-4}\left(1+\tfrac{2}{1008}\right)\right].
+\]
+These statements allow successful starts to change with \(N\). The earlier all-large-prime varying-start logarithmic result is retained in the notes.
+
+\tlabel{What the auxiliary theorems do and don't give.}
+\begin{itemize}
+\item At every fixed ordinary start and odd prime, the normalized attainable sumset has Hausdorff dimension 1. This is not a claim that the target lies in that set.
+\item If repetitions are allowed, the fixed pair \((1,1009)\) has an infinite solution with sparse corrections and a logarithmic per-index cap. That is a relaxation, not the stated conjecture.
+\item The section-spectrum and nested-envelope notes give sufficient high-jump phase criteria. Hamming-distance and merge-ceiling results rule out restricted binary repair architectures, not arbitrary factorial representations. No all-height primitive-phase bound required by the criteria has been proved.
+\end{itemize}
+
+\textbf{Start with:} \file{404/Erdos\_404\_Spare\_Binary\_Bridge.md}, \file{404/Erdos\_404\_Carry\_Entropy.md}, \file{404/Erdos\_404\_Growing\_Block\_Transfer.md}. The exact row verifiers are alongside the finite bridge proof.
+
+\newpage
+\sect{04 \quad SQUAREFREE SUMS AND PARTITION PRIMES}{Two asymptotic advances}
+\tlabel{\#1103 and \#1109: a larger squarefree-sum construction.}
+There is one infinite set \(A\) in which every pairwise sum, including \(2a\), is squarefree, with
+\[
+ |A\cap[1,X]|\sim 10^{-30}(\log X)^2(\log\log X)^2.
+\]
+Truncation improves the finite lower bound as well. The construction gains an extra \(\log\log X\) over the published finite lower-bound order of \href{https://doi.org/10.1070/IM2004v068n03ABEH000486}{Konyagin}; it does not determine the best order. The proof uses weighted inverse-survival estimates and controls short target windows after any finite valid prefix.
+
+\tlabel{The reverse transfer and the correction.}
+For every fixed polylogarithmic exponent, a bound at that exponent for finite maxima is equivalent to the same bound for every infinite good set, with its constant allowed to depend on the set. The analogous subpower equivalence also holds. If the optimal finite upper counting exponent \(\alpha\) is at least \(3/5\), one infinite good set achieves the same exponent as a limsup. This is a subsequence result, not a polynomial envelope for every index. The original general height \(N^{4/3+\varepsilon}\) did not follow from the large-square estimate; the corrected proof gives \(N^{36/25+\varepsilon}\) using \href{https://arxiv.org/abs/1605.03347}{Nunes' congruence bound}. The conclusions stated above survive. \textbf{Only the corrected version is included.}
+
+\textbf{Files in folder \file{1103-1109}:} \file{Erdos\_1103\_Weighted\_Greedy.pdf} and \file{Erdos\_1103\_Finite\_to\_Infinite.pdf}, with both TeX sources.
+
+\medskip
+\tlabel{\#1106: a power lower bound on the number of partition primes.}
+Let \(F(N)\) count distinct primes dividing \(p(1)\cdots p(N)\). The strongest version here proves
+\[
+                         F(N)\gg\frac{N^{1/4}}{\sqrt{\log N}}.
+\]
+The chat update first gave \(N^{1/4}/\log N\). The stronger proof replaces the transcendence estimate with a common-factor resultant argument and a graph selection step. It uses the exponential precision of Rademacher's formula on the quadratic progression \(24n-1=23t^2\). For each fixed \(\varepsilon>0\), a block of partition indices of length \(X^{3/4+\varepsilon}\) starting just above a large \(X\) also contains \(\gg_\varepsilon X^{1/4}/\sqrt{\log X}\) distinct prime divisors among its terms. Those primes need not make their first appearance in that block.
+
+The \href{https://www.erdosproblems.com/1106}{catalogue} cites the earlier logarithmic aggregate bound of Schinzel and Wirsing. The requested eventual inequality \(F(N)>N\) remains open. Older finite scans are not counted as results from these seven passes.
+
+\textbf{Files:} \file{1106/Erdos\_1106\_Partition\_Prime\_Power.pdf} and its TeX source. The appendix retains the independent weaker proof.
+
+\newpage
+\sect{05 \quad INTERVAL PRODUCTS AND OTHER LANES}{Additional partial results}
+\tlabel{\#1056: a larger family of product-one intervals.}
+A simultaneous matching argument assigns distinct primes to almost all shifted-factorial labels of fixed bounded order and shift. For primes up to \(N!\), the lower count with at least three adjacent intervals of product \(1\bmod p\), when \(\{1\}\) is allowed, rises from \((5/4-o(1))N\) to \((3/2-o(1))N\). The established coefficient \(1/2\) for three intervals of length at least two is unchanged. A rational-anchor extension produces a separate family with two equal-length intervals centered at the half-factorial cut. A further \(3/4\) strict count appears only as a \emph{conditional alternative}; it is not an unconditional improvement and does not prove unbounded chain length.
+
+\tlabel{\#1056: how short a witness can be.}
+The polynomials for two adjacent intervals, after subtracting 1 from each product, have no common complex root. If their lengths are \(r,s\) and they have product 1 modulo \(p\), a nonzero resultant gives
+\[
+            \log p\le rs\log(r+s)+\min(r,s)\log 2 .
+\]
+For every large prime this forces a combined length at least \((2\sqrt2-o(1))\sqrt{\log p/\log\log p}\). For almost all primes the minimum combined length exceeds \(p^{1/4}/(\log p)^A\) for every fixed \(A>1/4\). This is a restriction on witnesses, not a disproof of their existence.
+
+\textbf{Files in folder \file{1056}:} \file{Erdos\_1056\_Simultaneous\_Orders.md} and \file{Erdos\_1056\_Short\_Adjacent\_Obstruction.md}. For prior shifted-factorial work, see the \href{https://github.com/convarianceco-create/erdos-1056-shifted-factorials}{December 12 preprint}.
+
+\medskip
+\tlabel{\#1192: a restricted obstruction.}
+The Fourier-shell calculation excludes critical-scale constructions built by certain recursive quotient chains. Fourier energy accumulates at each scale, so this recursive scheme cannot meet a uniform bounded-energy requirement at critical size. This does not exclude arbitrary higher-order bases. See \file{1192/Erdos\_1192\_Fourier\_Shells.md}.
+
+\tlabel{\#949: a sufficient condition at singular cardinality.}
+The common-pivot note reduces the midpoint control needed by the singular-case strategy to differences of pairs at finitely many scales. The hypothesis isn't known in general; the related unrestricted pair-coloring property can fail in a suitable forcing extension. This is an exploratory, unrefereed criterion, not a disproof or a solution of the singular case. The regular case belongs to prior work. See \file{949/Erdos949\_pair\_criterion.pdf} and its TeX source.
+
+\medskip
+\textbf{Still-open search targets.} An exact binary repair across arbitrarily high jumps for \#404; first-point elimination beyond the excluded \#677 families; polynomial-scale squarefree growth or its denial; the eventual partition-prime inequality; and arbitrary long adjacent product-one chains.
+
+\newpage
+\sect{06 \quad CHRONOLOGY AND REPLAY}{How to use the proofs}
+\begin{tabularx}{\linewidth}{@{}p{27mm}X@{}}
+\toprule
+\textbf{Pass} & \textbf{Main progress}\\
+\midrule
+Immediate restart & \#677 exceptional fraction improved beyond all inverse logarithmic powers.\\
+First hourly & \#404 growing-prime determinant bound with iterated-log loss.\\
+Second & \#404 removed that loss and analyzed fixed prime 17; \#677 sharp half-overlap and incidences.\\
+Third & \#677 all-height collision count; \#404 faster varying-start depth at large fixed primes.\\
+Fourth & \#677 rational-alignment exclusions, same-ratio power gap, and supporting rigidity notes.\\
+Fifth & \#677 effective one-exception theorem; \#404 polynomial depth at full limiting density; \#1103/\#1109 weighted squarefree construction.\\
+Sixth & \#404 fixed-start certificate through jump 13; \#677 perfect-power and length-eight exclusions; squarefree reverse transfer.\\
+Seventh & Corrected transfer proof; \#1106 partition-prime power theorem; \#1056 matching and local obstruction; further \#404 conditional phase and \#677 local-sieve notes.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Quick exact replays.} Use Python 3.10 or newer, with assertions enabled. The reciprocity and postcomposition scripts use SymPy. The C++ replay scripts use C++17; the large low-degree search also links GNU MP. See \file{REPLAY.md} for details.
+\begin{itemize}
+\item In \file{677/}, run \file{python -B verify\_677\_eight\_reciprocity.py} for the two all-height classes. Run \file{python -B verify\_677\_eight\_height.py 1200} for the separate finite height certificate.
+\item In \file{404/}, compile \file{verify\_404\_spare\_top13.cpp} with \file{g++ -O3 -std=c++17}, then run the executable. The bridge proof lists the predecessor checks. The separate dual-alphabet replay checks eight roots, each covering all \(1009^2\) required residues.
+\item For \#1103/\#1109 and \#1106, read the PDFs first. These proofs are analytic; rebuilding the TeX reproduces the document, not an automated proof check.
+\end{itemize}
+
+\textbf{Verification labels.} A finite computation is only as broad as its stated search domain. A mathematical exclusion valid for an entire family is called all-height only when the argument covers every height for that family. A sufficient criterion remains conditional until its premise is proved. Earlier versions contradicted by an erratum are excluded. Research notes that explicitly mark a next step as unproved are included for continuity, not as theorems.
+
+\textbf{Scope.} The archive does not duplicate the older ten-problem sprint packages. It contains the mathematical files from the requested period, plus earlier proof dependencies where needed. The hourly search was still active when this compilation was prepared.
+\end{document}
+

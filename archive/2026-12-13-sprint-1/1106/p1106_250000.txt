@@ -1,0 +1,19 @@
+p(250000)=58259705253222275825544767988353000643771375180692910669377679500125936341354076877897240842431874987246921073511342831670515596454636826912469099976547836173536785956882665986877654468757367141044569292227791278673330223081149223374501340463311055265899032836585766506069400961015208691751345556242050600742180789649655540504655284705649932024404508268589522090373751930253271047882646791048379980265407885534308154039109709749448135242443636207427986814541963523789100838414239171849441043813687710899205930110136405267499181006156367917249113113616
+F(115)=115
+F(116)=117
+[117,233] every term has a fresh prime; smallest fresh part in bits: 9 at 125
+[234,467] every term has a fresh prime; smallest fresh part in bits: 20 at 327
+[468,935] every term has a fresh prime; smallest fresh part in bits: 42 at 478
+[936,1871] every term has a fresh prime; smallest fresh part in bits: 60 at 999
+[1872,3743] every term has a fresh prime; smallest fresh part in bits: 112 at 1895
+[3744,7487] every term has a fresh prime; smallest fresh part in bits: 169 at 4030
+[7488,14975] every term has a fresh prime; smallest fresh part in bits: 260 at 7731
+[14976,29951] every term has a fresh prime; smallest fresh part in bits: 377 at 15259
+[29952,59903] every term has a fresh prime; smallest fresh part in bits: 563 at 30104
+[59904,92671] every term has a fresh prime; smallest fresh part in bits: 815 at 60489
+[92672,125439] every term has a fresh prime; smallest fresh part in bits: 1027 at 93014
+[125440,158207] every term has a fresh prime; smallest fresh part in bits: 1217 at 126494
+[158208,190975] every term has a fresh prime; smallest fresh part in bits: 1377 at 161674
+[190976,223743] every term has a fresh prime; smallest fresh part in bits: 1509 at 191707
+[223744,250000] every term has a fresh prime; smallest fresh part in bits: 1651 at 224519
+PROVED: F(n)>=n+1 for every 116 <= n <= 250000

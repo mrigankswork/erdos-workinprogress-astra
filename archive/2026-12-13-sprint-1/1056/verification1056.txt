@@ -1,0 +1,8 @@
+k=2 p=5: prime and each individual interval product verified
+k=4 p=17: prime and each individual interval product verified
+k=5 p=23: prime and each individual interval product verified
+k=10 p=3011: prime and each individual interval product verified
+k=12 p=52163: prime and each individual interval product verified
+k=14 p=3408707: prime and each individual interval product verified
+k=15 p=26927543: prime and each individual interval product verified
+k=16 p=156821579: prime and each individual interval product verified

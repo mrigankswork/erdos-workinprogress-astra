@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{165862}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s \#1103 and \#1109}}
+\fancyhead[R]{\small Corrected research draft \quad 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks
+\begin{document}
+{\LARGE\bfseries From finite squarefree sumsets to infinite ones\par}
+\vspace{5pt}
+{\large A reverse comparison for Erd\H{o}s \#1103 and \#1109\par}
+\vspace{8pt}
+Call a set $A$ of positive integers \emph{good} if every element of $A+A$ is squarefree, including doubles. Write $A(X)=|A\cap[1,X]|$ and
+\[
+ f(N)=\max\{|A|:A\subseteq[1,N]\text{ is good}\}.
+\]
+Any upper bound on $f$ controls every infinite good set, by truncation. This note gives converses. In particular the subpower conjecture about $f$ is equivalent to the assertion that \emph{every} infinite good sequence grows faster than \emph{every} power of its index. The quantifiers matter: one infinite sequence breaking this last assertion need not have polynomial growth at every index.
+
+\begin{theorem}[Extension]\label{main}
+Fix any finite good set $E$. For every sufficiently large $N$ and every good $A\subseteq [1,N]$, one can append a block $B$ above $\max(E\cup\{0\})$ so that $E\cup B$ is good, with either of the following guarantees (the blocks need not be the same):
+\begin{align}
+ &\max B\le N^{36/25+\eps},\qquad |B|\gg_E |A|
+ &&(\text{any fixed }\eps>0); \label{one}\\
+ &\max B\le N(\log N)^{1001},\qquad |B|\gg_E |A|
+ &&\left(|A|\ge C_E\,\frac{N^{3/5}}{(\log N)^{12/5}}\right).\label{two}
+\end{align}
+Here $C_E>0$ is a sufficiently large constant; in \eqref{one} the threshold for $N$ may depend on $\eps$, and we take $A$ nonempty. In each case $B$ is a rational dilation of a subset of $A$.
+\end{theorem}
+The first assertion uses the congruence estimate in Nunes \cite{N}. The second uses Theorem 1 of Reuss \cite{R} with a \emph{fixed} shift. No coefficient-uniform version of his estimate is assumed.
+
+\begin{corollary}\label{cor}
+Let $\alpha=\limsup_{N\to\infty}\log f(N)/\log N$. There is an infinite good set $B$, starting with any given finite good prefix, such that
+\[
+ L(\alpha)\le\limsup_{X\to\infty}\frac{\log B(X)}{\log X}\le\alpha,
+ \qquad
+ \limsup_{X\to\infty}\frac{\log B(X)}{\log\log X}
+ =\limsup_{N\to\infty}\frac{\log f(N)}{\log\log N}.
+\]
+Here
+\[
+ L(\alpha)=
+ \begin{cases}
+ 25\alpha/36 & 0\le\alpha\le53/125,\\
+ 2\alpha/(5(1-\alpha)) & 53/125<\alpha<3/5,\\
+ \alpha & 3/5\le\alpha\le1.
+ \end{cases}
+\]
+Thus for $\alpha\ge3/5$ the power exponents agree. Moreover, for each fixed $d>0$,
+\[
+ f(N)=O((\log N)^d)
+ \quad\Longleftrightarrow\quad
+ B(X)=O_B((\log X)^d)\text{ for every infinite good }B.
+\]
+Similarly $f(N)=N^{o(1)}$ if and only if every infinite good $B$ satisfies $B(X)=X^{o(1)}$.
+\end{corollary}
+\begin{proof}
+At step $j$ take $E$ to be the whole prefix constructed so far. Choose arbitrarily large $N_j$ along a subsequence approaching the desired limsup for $f$, and take a maximizer $A$. In \eqref{one} take $\eps=1/j$. When $\alpha>3/5$ use \eqref{two} instead on the power-exponent subsequence. For $53/125<\alpha\le3/5$ use the interpolated extension \eqref{three} of Section 5, with $\theta_j$ fixed at step $j$ and tending from above to $(3-5\alpha)/2$. This is allowed even at $\alpha=3/5$: at each step $3/5-2\theta_j/5<\alpha$, so the size condition holds along the subsequence for sufficiently large $N_j$. The constants in $|B|\gg_E |A|$ give additive losses in $\log |B|$ fixed before choosing $N_j$; choose $N_j$ so these are $\le (\log\log N_j)/j$. At the height bound of the new block the infinite set contains at least that many members. The height exponents are respectively $36/25+1/j$, $1+o(1)$ and $1+\theta_j+o(1)$; the last tends to $5(1-\alpha)/2$. This yields $L(\alpha)$ on dividing. All double logarithms of heights are $\log\log N_j+O(1)$. Interleave the two limsup subsequences; for an infinite limsup use thresholds tending to infinity. The other inequalities follow by truncation.
+
+For the fixed-$d$ assertion, if $f(N)/(\log N)^d$ is unbounded, choose $N_j$ at each step so large that \eqref{one}, say with $\eps=3/50$, gives at least $j(\log N_j^{3/2})^d$ new elements. The resulting single infinite set violates the asserted bound. The subpower assertion follows from the power limsup comparison. For the increasing enumeration $b_i$ of an infinite set, $B(X)=X^{o(1)}$ is equivalent to $b_i/i^D\to\infty$ for every fixed $D>0$, by evaluating at $X=b_i$ and using monotonicity.
+\end{proof}
+
+\textbf{Scope.} These are comparisons, not a determination of $\alpha$ or of the true order of $f$. The \href{https://thsis.org/problems/erdos-1103}{Lean formulation of the polynomial-growth question} asks for one good sequence with $b_j\le C(j+1)^k$ for \emph{every} index. If $\alpha>0$, our construction gives such an inequality for infinitely many indices, not necessarily for all. We do not prove equivalence to that uniform version or decide it. For context see the \href{https://www.erdosproblems.com/1103}{infinite} and \href{https://www.erdosproblems.com/1109}{finite} listings, Konyagin \cite{K} and van Doorn--Tao \cite[\S1.3]{VT}. This draft does not claim literature priority.
+
+\section*{1. Small squares and dilation}
+All members of a good set are odd and squarefree by the doubles condition. They share one residue modulo $4$. For every odd prime $p$ their residues modulo $p^2$ avoid zero and contain no opposite pair. Assume $E$ nonempty, since one may enlarge an empty prefix to $\{1\}$.
+
+\begin{lemma}\label{small}
+There exists a constant $\eta=\eta(E)>0$ such that for every sufficiently large $T$, every odd squarefree $a$, and every $r=1$ or odd prime $r>\max E$, at least $\eta|\PP_T|$ primes $s\in\PP_T=\{s:T<s\le2T\}$ satisfy
+\[
+  p^2\nmid rsa+e\quad(e\in E,\ p\le\sqrt{2T}\text{ prime}).
+\]
+The lower bound is uniform in $a,r$.
+\end{lemma}
+\begin{proof}
+Take a fixed $z>\max(E\cup\{2\})$, sufficiently large in terms of $|E|$, and $L=\prod_{p\le z}p^2$. For each $p\le z$ there is a unit class for $s\bmod p^2$ avoiding all the forbidden congruences. For $p=2$ choose $rsa$ in the common class of $E\bmod4$. For odd $p\nmid ra$ multiplication permutes the units, and the residues of $-E$ include at most half of them. If $p\mid r$, no $e$ is divisible by $p$. In the remaining case $p\parallel a$ and $p\nmid r$, the possible $rsa$ run over all nonzero multiples of $p$ modulo $p^2$, at most half of which lie in $-E$. The Chinese remainder theorem and the prime number theorem for the fixed modulus $L$ give at least $|\PP_T|/(2\varphi(L))$ choices in one unit class for large $T$, uniformly as there are finitely many classes.
+
+For $p>z$ dividing $ra$ no restriction is needed. For other $z<p\le T^{1/4}$ each $e$ forbids a single unit class modulo $Lp^2$ within the chosen class. The Brun--Titchmarsh inequality gives at most $O(T/(\varphi(L)p^2\log T))$ primes in it, with absolute constant, since $Lp^2\le T^{2/3}$ eventually. Summing over $p,e$ costs at most $|\PP_T|/(8\varphi(L))$ for large enough $z$ and then large $T$. From $T^{1/4}$ to $\sqrt{2T}$ the trivial count costs $O_E(T^{3/4}+\sqrt T)$, also negligible. This proves the lemma.
+\end{proof}
+
+If a good set $A'$ is to be multiplied by a product of distinct odd primes, first remove the members divisible by those primes. At each such prime, keep the more frequent residue of each pair of opposite nonzero residues \emph{modulo the prime}, breaking ties arbitrarily. Each pass keeps at least half the remaining set. Now none of its sums is divisible by these primes, so multiplication preserves squarefreeness of all sums, including doubles. All cross sums with $E$ are checked separately.
+
+\section*{2. An extension for arbitrary sizes}
+For \eqref{one} we may assume $0<\eps<1/25$ by monotonicity. Use $r=1$ and $T=N^{11/25+\eps/2}$. Fix $a\in A$, $e\in E$; put $d=(a,e)$, $q=a/d$, $c=e/d$. Then $q$ is squarefree and $(q,c)=1$. A prime $p>\sqrt{2T}$ eventually exceeds $\max E$. Thus $p^2\mid sa+e$ forces
+\[
+ qs+c=kp^2\le 3qT,\qquad kp^2\equiv c\pmod q.
+\]
+For each $p$ there is at most one such $s\in\PP_T$, since necessarily $p\nmid q$ and $p^2>2T$. For fixed $k$ the congruence gives at most $2^{\omega(q)}=N^{o(1)}$ classes for $p\bmod q$, by the Chinese remainder theorem and the divisor bound; $\omega$ counts distinct prime factors. Each pair $(k,p)$ determines $s$.
+
+\textbf{Small moduli.} If $q\le N^{4/5}$, count $p\le Z=(qT)^{1/3}$ trivially. For $p>Z$ one has $k\le 3Z$. Counting the possible $p\le\sqrt{3qT/k}$ in the permitted classes gives in total
+\[
+ \ll Z+N^{o(1)}\sum_{k\le3Z}\left(1+\sqrt{T/(qk)}\right)
+ \ll N^{o(1)}(Z+T^{2/3})=o(T/\log T),
+\]
+uniformly, since $Z/T=(q/T^2)^{1/3}\le N^{-2/75}$.
+
+\textbf{Large moduli.} If $q>N^{4/5}$, then $q^{11/25}\le T\le q^{23/40}$. The primes $p\le T^{19/20}$ cost at most $T^{19/20}$ choices of $s$. The terms with $k\le T^{1/2}$ cost at most $T^{1/2}N^{o(1)}$, since $p\le\sqrt{3qT}<q$ eventually. For all remaining pairs,
+\[
+ k\le 3qT^{-9/10},\qquad p\le\sqrt{3q}\,T^{1/4}.
+\]
+Both bounds are $o(q^{3/4})$ with a fixed power saving. We use the following consequence of Pierce's estimate, as in Nunes \cite[Lemma~1.3 and (19)--(20)]{N}: for squarefree $q$, $(q,c)=1$, $1\le M,H\le q^{3/4}$ and any $\delta>0$,
+\[
+ \#\{m\le M,n\le H:mn^2\equiv c\bmod q\}
+ \ll_\delta q^\delta\min(M^{2/3}H^{1/4},M^{1/4}H^{2/3})
+ \ll_\delta q^\delta(MH^2)^{11/36}.
+\]
+Here the last exponent uses weights $2/15$ and $13/15$. Split $k,p$ into $O(\log^2 N)$ dyadic boxes with upper endpoints $M,H$. Each occupied box has $MH^2\le24qT$, with both endpoints $\le q^{3/4}$ for large $N$. The count is therefore
+\[
+ \ll_\delta N^\delta(\log N)^2(qT)^{11/36}=o(T/\log T)
+ \quad\text{for }\ 0<\delta<25\eps/72,
+\]
+since $(qT)^{11/36}/T\le N^{-25\eps/72}$.
+
+Summing over fixed $E$ and deleting the $O(\log N)$ primes $s$ dividing $a$, Lemma~\ref{small} leaves a fixed positive proportion of $s$ for every $a$. Average to choose one $s$ working for $\gg_E |A|$ members. Apply the one-prime trimming rule of Section 1 and multiply by $s$. The new terms exceed $\max E$ and are at most $2TN\le N^{36/25+\eps}$ eventually.
+
+\section*{3. A polylogarithmic dilation: exceptional inputs}
+For the rest of the proof take $T=(\log N)^{1000}$. Fix a list of $J>4|E|/\eta$ distinct odd primes $r_1,\ldots,r_J>\max E$, depending only on $E$. The primes $s\in\PP_T$ eventually exceed the whole list. We claim that, except for
+\[
+ O_E\left(N^{3/5}/(\log N)^{12/5}\right) \tag{3}
+\]
+odd squarefree $a\le N$, at least $\eta J|\PP_T|/4$ pairs $(i,s)$ have $s\nmid a$ and all $r_i s a+e$, $e\in E$, squarefree. Here $\eta$ is from Lemma~\ref{small}, reduced to at most $1$.
+
+Ignore $a\le \sqrt N$ and cover the rest by intervals $Y\le a<1.1Y$ with $Y\ge\sqrt N$, increasing geometrically. We prove (3) on each interval with $Y$ in place of $N$ and then sum. Write
+\[
+ Z=(Y\log Y)^{1/5},\quad
+ P_{\rm low}=Y^{.26},\qquad P_{\rm high}=Y^{.41}.
+\]
+Call a triple $(i,s,e)$ spoiled at prime $p$ if $p^2\mid r_i s a+e$. For $p>\sqrt{2T}$ and a fixed $i,e,a$, there is at most one $s\in\PP_T$ per $p$: divisibility forces $p\nmid r_i a$ as $p>\max E$, and $p^2>2T$.
+
+\textbf{Very large primes.}
+The number of $a$ with even one spoiled triple at $p>P_{\rm high}$ is at most
+\[
+ \ll_E T\sum_{P_{\rm high}<p\ll_E\sqrt{TY}}(Y/p^2+1)
+ \ll_E T(Y^{.59}+\sqrt{TY})\ll_E Y^{.595}.
+\]
+For $p=s$ there is no solution; otherwise the congruence fixes a single class for $a$.
+
+\textbf{Many witnesses below $P_{\rm low}$.}
+Fix $i,e$. We bound the number of $a$ for which at least $\eta|\PP_T|/(4|E|)$ distinct $s$ are spoiled for this $i,e$ by some $\sqrt{2T}<p\le P_{\rm low}$. Assign one such prime to each spoiled $s$. These primes are distinct. One of the following three ranges contains at least a third of the assigned primes:
+\[
+ (\sqrt{2T},Y^{.19}],\qquad (Y^{.19},Z],\qquad (Z,Y^{.26}].
+\]
+For any range $\mathcal D$ containing at least $b$ witnesses for each $a$ under consideration, and integer $1\le k\le b/2$, the number of such $a$ is at most
+\[
+ \left(\frac{2|\PP_T|}{b}\right)^{\!k}
+ \left[Y\left(\sum_{p\in\mathcal D}p^{-2}\right)^k
+       +\left(\#\{p\in\mathcal D\}\right)^k\right]. \tag{4}
+\]
+Here and below the ranges count only primes. Indeed every such $a$ gives at least $(b/2)^k$ ordered choices of distinct witnesses. For a fixed ordered list of distinct primes and assigned $s$'s, the Chinese remainder theorem gives at most $Y/\prod p^2+1$ possibilities; a coefficient divisible by its prime yields no solution. Sum and then discard distinctness in the upper bound.
+
+For the second range use $k=3$ and for the third use $k=2$, with $b\gg_E|\PP_T|$. Using $\pi(x)\ll x/\log x$ and $\sum_{p>x}p^{-2}\ll1/(x\log x)$, their combined count is
+\[
+ \ll_E Y^{.43} + (Z/\log Z)^3
+       + Y/(Z\log Z)^2 +Y^{.52}
+ \ll_E Y^{3/5}/(\log Y)^{12/5}. \tag{5}
+\]
+For the first range, divide into $O(\log Y)$ dyadic pieces $(P,2P]$ (the last may be truncated), starting at $P=\sqrt{2T}$. Some piece has $b\gg_E|\PP_T|/\log Y$ witnesses. Take the integer $k$ nearest to $\log Y/(2\log P)$. Then $k\le b/2$ for large $N$ and
+\[
+ Y^{.405}\le P^k\le Y^{.595},\qquad
+ k\le \frac{\log Y}{1000\log\log Y}+1.
+\]
+Indeed $|\log(P^k)-(\log Y)/2|\le(\log P)/2$, $\log P\ge500\log\log N$ and $P\le Y^{.19}$. Bound (4) by
+\[
+ (C'_E\log Y)^k(Y/P^k+P^k)\ll_E Y^{.597}.
+\]
+Summing the $O(\log Y)$ pieces and the finitely many $i,e$ still fits (5).
+
+\textbf{The remaining prime range.}
+We show that the number of $a$ for which there are $i\ne j$, the same $s,e$, and primes $p,q$ in $(P_{\rm low},P_{\rm high}]$ satisfying
+\[
+ p^2\mid r_i s a+e,\qquad q^2\mid r_j s a+e \tag{6}
+\]
+is $O_E(Y^{.595})$. The important point is that the multiplier $s$ cancels from the shift. Fix $i,j,s,e$ and put
+\[
+ u=\frac{r_j(r_i s a+e)}{p^2},\qquad
+ v=\frac{r_i(r_j s a+e)}{q^2}.
+\]
+Then $q^2v-p^2u=h=e(r_i-r_j)\ne0$ is fixed independently of $s,N$. For fixed $i,j,s,e$, any quadruple $(p,q,u,v)$ determines $a$.
+
+For clarity, the part of \cite[Theorem 1, $k=2,\ell=1$]{R} used here bounds the number of positive integer solutions to this last equation for
+\[
+ p\sim D,\quad q\sim F,\quad u\sim U=x/D^2,\quad v\sim V=x/F^2,
+ \qquad y\sim H\ \text{meaning } H<y<2H.
+\]
+If $\log(DF)\asymp\log(UV)\asymp\log x$ and $DF\gg_h\sqrt x$, the bound, for each $\delta>0$, is
+\[
+ \ll_{\delta,h} x^\delta
+ \min\left\{(DFM)^{1/2}+D+F,\ (UVM)^{1/2}+U+V\right\},
+ \quad
+ \log M=\frac98\frac{\log(DF)\log(UV)}{\log x}. \tag{7}
+\]
+Cover $p,q$ by intervals $[P,1.1P),[Q,1.1Q)$ within the specified range, truncating at the top. Set $D=.9P,\ F=.9Q,\ x=r_i r_j sY/2$. Then $p\sim D$ and $q\sim F$. Also
+\[
+ \frac{u}{U}= 2\frac{D^2}{p^2}\left(\frac aY+\frac{e}{r_i sY}\right)
+ \in(1,2),
+\]
+since $2(.9/1.1)^2>1$ and $2(.9)^2(1.1+o(1))<2$. The same applies to $v/V$.
+
+As $x=Y^{1+o(1)}$, both $\log D/\log x$ and $\log F/\log x$ lie between $.26-o(1)$ and $.41+o(1)$. In particular $DF\gg\sqrt x$ and $U,V$ are positive powers of $x$ with exponents between $.18-o(1)$ and $.48+o(1)$. This checks both size hypotheses in (7), even for different prime sizes. Put $w=\log(DF)/(2\log x)$. The smaller of the two square-root terms in (7) is $x^{g(w)}$, where
+\[
+ g(w)=\min\{w,1-2w\}+\tfrac94w(1-2w)\le \tfrac7{12}.
+\]
+The first branch is increasing up to $1/3$, and the second decreasing from there. All four additive terms in (7) are $\le x^{.49}$. Taking $\delta=1/300$, and summing the $O_E(T\log^2 Y)=Y^{o(1)}$ choices of fixed parameters and boxes, proves the claimed $O_E(Y^{.595})$ bound.
+
+\textbf{Combining the counts.}
+Outside the exceptional sets above, Lemma~\ref{small} supplies at least $\eta J|\PP_T|$ pairs $(i,s)$ passing the small-prime tests. At most $\eta J|\PP_T|/4$ are spoiled below $P_{\rm low}$ but above $\sqrt{2T}$, by the many-witness estimate. In the remaining range, exclusion of (6) allows at most one index $i$ per $(s,e)$, so at most $|E||\PP_T|<\eta J|\PP_T|/4$ further losses. There are no very-large-prime losses. Deleting $s\mid a$ discards at most $O(J\log N)=o(J|\PP_T|)$ more pairs. This proves the claim (3).
+
+\section*{4. Returning to the finite set}
+Partition $A$ according to which of $r_1,\ldots,r_J$ divide each member. Retain a largest class of size at least $2^{-J}|A|$, and divide every retained member by the product of its listed prime divisors (one fixed product $d$). The resulting set $A'$ is still good, as every new sum divides a former squarefree sum. Since the original members were squarefree, none of $A'$ is divisible by any $r_i$.
+
+For $C_E$ sufficiently large in \eqref{two}, at least half of $A'$ escape (3). Averaging over $(i,s)$ gives a single pair working for $\gg_E |A|$ members, with $s$ dividing none of them. Trim at $r_i,s$ as in Section 1 and multiply by $r_i s$. The new block is good, and its sums with $E$ are squarefree by construction. Its least member exceeds $\max E$ for large $N$, while its greatest is at most $2N T\max_i r_i\le N(\log N)^{1001}$. This proves \eqref{two} and completes Theorem~\ref{main}. \hfill$\square$
+
+\section*{5. Interpolation by an extra prime}
+For fixed $0<\theta<11/25$, we claim one may also append a block with
+\begin{equation}
+ \max B\le N^{1+\theta}(\log N)^{1001},\qquad |B|\gg_E|A|
+ \quad\text{if}\quad
+ |A|\ge C_{E,\theta}\,\frac{N^{3/5-2\theta/5}}{(\log N)^{7/5}}.
+ \tag{8}\label{three}
+\end{equation}
+Take $A'$ as in Section 4. Write $R=N^\theta$ and $X=2NR$. Consider products $ba$ with $a\in A'$ and prime $b\in(R,2R]$. The pairs with $b\mid a$ number $O_\theta(|A'|)$, since an integer $\le N$ has at most $1/\theta$ such prime factors. For the others $ba$ is odd and squarefree. Each integer $z\le X$ has $O_\theta(1)$ representations as $ba$, since $b$ is a prime factor exceeding $R$. Thus by (3), applied at height $X$, the number of pairs producing exceptional inputs is
+\[
+ \ll_{E,\theta}\frac{X^{3/5}}{(\log X)^{12/5}}.
+\]
+Divide by the number of such primes $b$, which is $\gg R/\log R$. The average number of exceptional inputs per $b$ is
+\[
+ \ll_{E,\theta} \frac{N^{3/5-2\theta/5}}{(\log N)^{7/5}}.
+\]
+Taking $C_{E,\theta}$ large enough in \eqref{three}, some one $b$ therefore leaves at least half of $A'$ with $b\nmid a$ and $ba$ nonexceptional.
+
+Average as before to fix one pair $(i,s)$ working for $\gg_E |A|$ of these products, now with $(\log X)^{1000}<s\le2(\log X)^{1000}$. The primes $r_i,s,b$ are distinct for large $N$, and none divides the corresponding $a$. Trim this subset of $A'$ at each of the three primes, keeping at least an eighth, and multiply by $r_i s b$. All internal sums are squarefree by the trimming rule, and the cross sums by the nonexceptional-input guarantee. The greatest new term is $\le 4(\max_i r_i)NR(\log X)^{1000}$, at most the height in \eqref{three} for sufficiently large $N$. This proves the interpolation. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{K} S. V. Konyagin, \href{https://doi.org/10.1070/IM2004v068n03ABEH000486}{Problems on the set of squarefree numbers}, Izv. Math. 68 (2004), 493--520.
+\bibitem{N} R. M. Nunes, \href{https://arxiv.org/abs/1605.03347}{A note on the least squarefree number in an arithmetic progression}, arXiv:1605.03347, Lemma~1.3 and (19)--(20), pp.~3--5.
+\bibitem{R} T. Reuss, \href{https://arxiv.org/abs/1212.3150v2}{Pairs of $k$-free numbers, consecutive square-full numbers}, arXiv:1212.3150v2, Theorem 1, p.~2.
+\bibitem{VT} W. van Doorn and T. Tao, \href{https://arxiv.org/abs/2512.01087v2}{Growth rates of sequences governed by the squarefree properties of its translates}, arXiv:2512.01087v2, \S1.3.
+\end{thebibliography}
+\end{document}

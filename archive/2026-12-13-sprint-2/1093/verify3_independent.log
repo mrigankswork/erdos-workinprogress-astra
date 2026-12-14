@@ -1,0 +1,4 @@
+PASS H=1999 scale=100000000000000 upward baseline=2426964778645
+boxes 740 ordering-discarded 25 concavity-certified 347 max-depth 35
+global prefix slope >= 1/40
+tail constant <= 369255681/15976011998 remaining gain >= 602892379/319520239960

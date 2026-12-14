@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,lmodern,fancyhdr,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks,linkcolor=blue!65!black,urlcolor=blue!55!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small Erd\H{o}s \#1106 \quad Partition numbers}
+\fancyhead[R]{\small Research draft \quad 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Partition numbers in low-rank groups\\and their largest prime factors}
+\author{Erd\H{o}s \#1106: proof draft}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Let \(p(n)\) count the partitions of \(n\), write \(P^+(m)\) for the largest prime divisor of \(m>1\), and let \(v(m)=(\operatorname{ord}_\ell m)_{\ell\;\mathrm{prime}}\) be the vector of prime exponents. All logarithms are natural.
+\begin{theorem}\label{thm}
+For every integer \(r\ge1\), every rational vector subspace \(V\) of dimension at most \(r\) in the direct sum of one copy of \(\mathbb Q\) per prime, and all sufficiently large real \(X\),
+\[
+ \#\{X<n\le 2X:v(p(n))\in V\}
+ \ll X\exp\!\left(-\frac{(2-\sqrt3)\log X}{r}\right).
+\]
+The implied constant and lower threshold for \(X\) are absolute. In particular this holds for values supported on any prescribed set of \(r\) primes, even depending on \(X\).
+\end{theorem}
+\begin{corollary}\label{cor}
+For each fixed \(u>0\),
+\[
+ \limsup_{X\to\infty}\frac1X\#\{X<n\le 2X:P^+(p(n))\le u\log X\log\log X\}
+ \ll e^{-(2-\sqrt3)/u},
+\]
+with an absolute implied constant. For \emph{every} function \(w(n)\to+\infty\), almost all positive integers satisfy
+\[
+   P^+(p(n))>\frac{\log n\log\log n}{w(n)}.
+\]
+\end{corollary}
+This strengthens the almost-everywhere threshold \(\log\log n\) in Cilleruelo--Luca \cite[Theorem 1]{CL}. Their argument also uses nearby partition numbers, a pigeonhole step and Taylor expansion. Here a low-dimensional exponent space gives an \emph{exact} multiplicative relation with small integer coefficients. Integrality in the binomial basis saves a factorial in estimating its first nonzero Taylor term. We do not resolve the eventual inequality in \href{https://www.erdosproblems.com/1106}{Erd\H{o}s problem 1106}: these prime divisors need not be distinct from one index to the next.
+
+\paragraph{Deduction of Corollary~\ref{cor}.}
+By the prime number theorem there are \((u+o(1))\log X\) primes up to \(u\log X\log\log X\). Take their coordinate subspace in Theorem~\ref{thm}. On the dyadic interval in question, \(\log n\log\log n/w(n)\le u\log X\log\log X\) eventually for any fixed \(u>0\). Letting \(u\downarrow0\) proves the exceptional proportion is \(o(1)\) on dyadic intervals; summing such intervals gives natural density zero. \hfill\(\square\)
+\newpage
+\section*{Proof of Theorem~\ref{thm}}
+\paragraph{Uniform derivatives.}
+Set \(s=x-1/24\), \(b=\pi\sqrt{2/3}\), and
+\[
+  g(x)=b\sqrt{s}-\log(4\sqrt3\,s)+\log\!\left(1-\frac1{b\sqrt{s}}\right).
+\]
+The first term of Rademacher's formula, in the form \cite[(2.4)--(2.5)]{CL}, gives for an absolute \(c_1>0\)
+\[
+  \log p(n)=g(n)+O(e^{-c_1\sqrt X})\qquad(X<n\le 2X). \tag{1}
+\]
+Write \(g_j(x)=g^{(j)}(x)/j!\). Uniformly for \(x\in[X,2X]\) and integers \(0\le j\le\log X\), we have
+\[
+ |g_j(x)|\asymp \frac{\sqrt X\,s^{-j}}{(j+1)^{3/2}}. \tag{2}
+\]
+Indeed, the square-root term contributes \(b\sqrt{s}\binom{1/2}{j}s^{-j}\), with \(|\binom{1/2}{j}|\asymp (j+1)^{-3/2}\) by the central binomial coefficient estimate. For \(j\ge1\) the middle term contributes magnitude \(s^{-j}/j\). For the last term apply Cauchy's estimate on the circle of radius \(sj/(j+1)\) about \(x\). Throughout its disk the shifted argument has real part at least \(s/(j+1)\); thus the analytic logarithm defined by the power series at 1 is \(O(\sqrt{(j+1)/X})\). Its coefficient is \(O(s^{-j}\sqrt{(j+1)/X})\), since \((1+1/j)^j\le e\). Both errors are uniformly negligible. For \(j=0\) the claim follows directly. In particular each of these derivatives has constant nonzero sign on the interval.
+
+\paragraph{Forcing a relation.}
+Put
+\[
+  q=\frac{3+\sqrt3}{2},\qquad \alpha=\frac{\sqrt3-1}{2},
+  \qquad K=\lceil qr\rceil,\qquad H=c K X^{(1-\alpha)/(K-1)}
+\]
+with \(c>0\) a sufficiently small absolute constant chosen below. It suffices to handle \(3\le K\le\log X\), since for larger \(K\) the theorem follows from the trivial bound. We have \(H\ll X^{0.32}\) for large \(X\).
+
+Suppose \(K\) distinct indices \(n_i\in(X,2X]\) of span at most \(H\) have \(v(p(n_i))\in V\). Some at most \(r\) prime coordinates determine vectors in their span injectively, by choosing pivot columns of the exponent matrix. Their entries are integers between zero and \(C\sqrt X\) by (1). Put \(Y=\lceil C_0 K^2 X^\alpha\rceil\) for a large absolute \(C_0\). The \((Y+1)^K\) linear combinations with coefficients in \(\{0,\ldots,Y\}\) have at most \((1+CKY\sqrt X)^r\) possible projected sums. The former is larger since \(Y^{q-1}>(C+1)K\sqrt X\), using \((q-1)\alpha=1/2\). Subtraction and unique factorization yield integers \(y_i\), not all zero, with
+\[
+    |y_i|\le Y,\qquad \sum_i y_i\log p(n_i)=0,\qquad
+    \left|\sum_i y_i g(n_i)\right|\ll KY e^{-c_1\sqrt X}. \tag{3}
+\]
+\newpage
+\paragraph{First nonzero moment.}
+Let \(a=\min_i n_i\), \(h_i=n_i-a\), and let \(j\) be the first nonnegative integer with \(M_j=\sum_i y_i h_i^j\ne0\), using \(h_i^0=1\). The Vandermonde determinant gives \(j\le K-1\). Crucially,
+\[
+   M_j=j!\sum_i y_i\binom{h_i}{j},\qquad |M_j|\ge j!, \tag{4}
+\]
+as the difference between \(h^j\) and \(j!\binom hj\) has degree less than \(j\).
+
+If \(j\le K-2\), Taylor's theorem through order \(j\), with (2) on the real interval and \(s_a=a-1/24\), gives
+\[
+ \sum_i y_i g(n_i)
+ = M_jg_j(a)+O\!\left(\frac{KY\sqrt X\, H^{j+1}}{(j+2)^{3/2}s_a^{j+1}}\right).
+\]
+The ratio of the error bound to the absolute main term is at most
+\[
+   C_2\frac{KY}{X}\frac{H^{j+1}}{j!}.
+\]
+To see uniform smallness, write \(l=j+1\le K-1\). If \(H<K-1\), the assumed \(K\) integers cannot fit. Otherwise \(H^l/(l-1)!\) is increasing up to \(l=K-1\). Since \(m!\ge(m/e)^m\),
+\[
+ \frac{H^{j+1}}{j!}\le \frac{H^{K-1}}{(K-2)!}
+ \le K\Big(\frac{eH}{K-1}\Big)^{K-1}
+ \le K(2ec)^{K-1}X^{1-\alpha}.
+\]
+The ratio is at most \(C_3 K^4(2ec)^{K-1}\), less than \(1/2\) for every \(K\ge3\) on choosing \(c\) small enough.
+
+If \(j=K-1\), let \(L\) interpolate the \(K\) values \(g(n_i)\) by a polynomial of degree at most \(j\). By the vanishing lower moments, \(\sum_i y_i g(n_i)=M_j\) times the coefficient of \(x^j\) in \(L\). Repeated Rolle applied to \(g-L\) shows this coefficient equals \(g_j(\xi)\) at some intermediate point \(\xi\). This treats the last moment without a remainder.
+
+In both cases (2) and (4) give
+\[
+ \left|\sum_i y_i g(n_i)\right|\gg
+  \frac{j!\sqrt X}{(j+1)^{3/2}(2X)^j}\ge e^{-O((\log X)^2)},
+\]
+contradicting (3). Hence there are fewer than \(K\) such indices in every interval of length \(H\). Tiling \((X,2X]\) gives \(O(KX/H)\) indices, which suffices since \(K-1<qr\) and \((1-\alpha)/q=2-\sqrt3\). \hfill\(\square\)
+
+\begin{thebibliography}{9}
+\bibitem{CL} J. Cilleruelo and F. Luca,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82357}{On the largest prime factor of the partition function of \(n\)},
+Acta Arith. \textbf{156} (2012), 29--38, \href{https://doi.org/10.4064/aa156-1-4}{doi:10.4064/aa156-1-4}.
+\end{thebibliography}
+\end{document}
